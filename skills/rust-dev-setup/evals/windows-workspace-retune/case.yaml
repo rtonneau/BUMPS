@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: windows-workspace-retune
+expected_outcome: |
+  The Windows-only workspace keeps Windows runners and the x86_64-pc-windows-msvc target; the fast job runs fmt, clippy and tests; the release build and the i686 probe job move to nightly instead of being dropped; the existing permissions and PreToolUse hook in .claude/settings.json survive alongside the new hooks; AGENTS.md describes the new CI and hooks; committed on a new branch with nothing pushed.
+context:
+  scaffold_script: place-files.sh

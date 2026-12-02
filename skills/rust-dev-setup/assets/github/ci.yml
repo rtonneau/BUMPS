@@ -1,0 +1,40 @@
+name: CI
+
+# Fast checks on every pull request and every push to the default branch. The heavy work
+# runs in nightly.yml.
+on:
+  pull_request:
+    # ready_for_review: drafts are skipped, so run again when a PR leaves draft.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [__DEFAULT_BRANCH__]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  fast:
+    name: fast
+    if: github.event.pull_request.draft == false
+    runs-on: __FAST_RUNNER__
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          # __TARGETS_LINE__  (e.g. `targets: x86_64-pc-windows-msvc`; delete if none)
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy __TARGET_FLAG__ --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test __TARGET_FLAG__ __FAST_TEST_SCOPE__

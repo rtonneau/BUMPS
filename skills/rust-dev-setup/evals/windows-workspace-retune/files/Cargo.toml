@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/win", "crates/probe"]
+# probe is a test helper built for i686 only; it is not part of the product.
+default-members = ["crates/core", "crates/win"]
+
+[workspace.package]
+edition = "2021"
