@@ -1,15 +1,17 @@
-# rtonneau-skills
+# BUMPS
 
-Custom [Claude Code](https://claude.com/claude-code) skills, packaged as a single plugin.
+**BUMP** + **S**kills: [Claude Code](https://claude.com/claude-code) skills for software development at the University of Namur (UNamur), packaged as a single plugin.
+
+BUMP stands for *Bibliothèque Universitaire Moretus Plantin*, the UNamur university library.
 
 ## Install
 
 ```text
-/plugin marketplace add rtonneau/rtonneau-skills
-/plugin install rtonneau-skills@rtonneau-skills
+/plugin marketplace add rtonneau/BUMPS
+/plugin install bumps@bumps
 ```
 
-Skills are then available as `rtonneau-skills:<skill-name>`.
+Skills are then available as `bumps:<skill-name>`.
 
 ## Layout
 
@@ -27,12 +29,12 @@ skills/
 
 1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter.
 2. Bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
-3. Commit and push, then run `/plugin marketplace update rtonneau-skills` to pick it up.
+3. Commit and push, then run `/plugin marketplace update bumps` to pick it up.
 
 For local development, load the working copy directly:
 
 ```text
-claude --plugin-dir /path/to/rtonneau-skills
+claude --plugin-dir /path/to/BUMPS
 ```
 
 ## License
