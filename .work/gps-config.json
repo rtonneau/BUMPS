@@ -8,5 +8,12 @@
     "enabled": true,
     "consent": true,
     "detected_at": "2026-12-02T11:34:20.466Z"
+  },
+  "release": {
+    "versionFiles": [
+      ".claude-plugin/plugin.json",
+      ".claude-plugin/marketplace.json"
+    ],
+    "versionFilesSource": "detected"
   }
 }

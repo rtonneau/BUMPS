@@ -1,7 +1,7 @@
 {
   "name": "bumps",
   "displayName": "BUMPS",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "BUMPS (BUMP + Skills): Claude Code skills for software development at the University of Namur. BUMP stands for Bibliothèque Universitaire Moretus Plantin.",
   "author": {
     "name": "rtonneau",
@@ -10,5 +10,10 @@
   "homepage": "https://github.com/rtonneau/BUMPS",
   "repository": "https://github.com/rtonneau/BUMPS",
   "license": "MIT",
-  "keywords": ["skills", "unamur", "university-of-namur", "software-development"]
+  "keywords": [
+    "skills",
+    "unamur",
+    "university-of-namur",
+    "software-development"
+  ]
 }

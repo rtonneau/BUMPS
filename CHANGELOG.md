@@ -2,7 +2,7 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.5.0 (2026-12-02)
 
 - BUMPS plugin and marketplace manifest (`.claude-plugin/`), installable from this repository as the `bumps` plugin.
 - `git-tidy` skill: clean up and sync git branches (merged and squash-merged branches, stale remote refs, leftover work), with evals.
