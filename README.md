@@ -3,14 +3,12 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-41454F?style=flat-square">
+  <img alt="Version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-41454F?style=flat-square">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-4EB848?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5A6065?style=flat-square">
 </p>
 
-**BUMPS** stands for **BUMP** + **S**kills. It packages [Claude Code](https://claude.com/claude-code) skills for software development at the University of Namur (UNamur) as one plugin.
-
-*BUMP* is the *Bibliothèque Universitaire Moretus Plantin*, the UNamur university library.
+Agent skills from the **BUMP** (*Bibliothèque Universitaire Moretus Plantin*, [University of Namur](https://www.unamur.be)) for software development, packaged as one [Claude Code](https://claude.com/claude-code) plugin.
 
 ---
 
