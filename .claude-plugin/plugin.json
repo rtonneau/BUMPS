@@ -1,14 +1,14 @@
 {
-  "name": "rtonneau-skills",
-  "displayName": "rtonneau Skills",
-  "version": "0.1.0",
-  "description": "A collection of custom Claude Code skills, packaged as one plugin.",
+  "name": "bumps",
+  "displayName": "BUMPS",
+  "version": "0.2.0",
+  "description": "BUMPS (BUMP + Skills): Claude Code skills for software development at the University of Namur. BUMP stands for Bibliothèque Universitaire Moretus Plantin.",
   "author": {
     "name": "rtonneau",
     "url": "https://github.com/rtonneau"
   },
-  "homepage": "https://github.com/rtonneau/rtonneau-skills",
-  "repository": "https://github.com/rtonneau/rtonneau-skills",
+  "homepage": "https://github.com/rtonneau/BUMPS",
+  "repository": "https://github.com/rtonneau/BUMPS",
   "license": "MIT",
-  "keywords": ["skills"]
+  "keywords": ["skills", "unamur", "university-of-namur", "software-development"]
 }
