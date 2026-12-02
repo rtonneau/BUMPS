@@ -8,7 +8,9 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5A6065?style=flat-square">
 </p>
 
-Agent skills from the **BUMP** (*Bibliothèque Universitaire Moretus Plantin*, [University of Namur](https://www.unamur.be)) for software development, packaged as one [Claude Code](https://claude.com/claude-code) plugin.
+**BUMPS**: **BUMP** + **S**kills. It packages [Claude Code](https://claude.com/claude-code) skills for software development as one plugin.
+
+*BUMP* is the [*Bibliothèque Universitaire Moretus Plantin*](https://www.unamur.be/fr/bump), the UNamur university library.
 
 ---
 
