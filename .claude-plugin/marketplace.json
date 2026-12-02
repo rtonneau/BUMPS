@@ -1,5 +1,5 @@
 {
-  "name": "claude-skills",
+  "name": "rtonneau-skills",
   "description": "Custom Claude Code skills by rtonneau.",
   "owner": {
     "name": "rtonneau",
@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "claude-skills",
-      "displayName": "Claude Skills",
+      "name": "rtonneau-skills",
+      "displayName": "rtonneau Skills",
       "description": "A collection of custom Claude Code skills, packaged as one plugin.",
       "version": "0.1.0",
       "source": "./",
