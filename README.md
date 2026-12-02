@@ -1,8 +1,18 @@
-# BUMPS
+<p align="center">
+  <img src="assets/banner.svg" alt="BUMPS: Claude Code skills for software development at the University of Namur" width="100%">
+</p>
 
-**BUMP** + **S**kills: [Claude Code](https://claude.com/claude-code) skills for software development at the University of Namur (UNamur), packaged as a single plugin.
+<p align="center">
+  <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-41454F?style=flat-square">
+  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-4EB848?style=flat-square">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5A6065?style=flat-square">
+</p>
 
-BUMP stands for *Bibliothèque Universitaire Moretus Plantin*, the UNamur university library.
+**BUMPS** stands for **BUMP** + **S**kills. It packages [Claude Code](https://claude.com/claude-code) skills for software development at the University of Namur (UNamur) as one plugin.
+
+*BUMP* is the *Bibliothèque Universitaire Moretus Plantin*, the UNamur university library.
+
+---
 
 ## Install
 
@@ -11,17 +21,28 @@ BUMP stands for *Bibliothèque Universitaire Moretus Plantin*, the UNamur univer
 /plugin install bumps@bumps
 ```
 
-Skills are then available as `bumps:<skill-name>`.
+The skills are then available as `bumps:<skill-name>`. To update:
+
+```text
+/plugin marketplace update bumps
+```
 
 ## Skills
 
 | Skill | Use it to |
-|---|---|
-| `git-tidy` | Clean up git branches so local and origin match: delete merged and squash-merged branches, fast-forward the default branch, land or park leftover work. |
-| `rust-dev-setup` | Set up or retune a Rust repo's CI (fast PR check plus nightly) and local hooks (small `target/`, rustfmt on edit, pre-commit), after a short grill on each choice. |
-| `work-map` | Draw a project's work items in Done / Now / Next / Later / Open lanes (`.work/work-map.json` rendered to `.work/work-map.html`). |
+| --- | --- |
+| [`git-tidy`](skills/git-tidy/SKILL.md) | Clean up git branches so local and origin match: delete merged and squash-merged branches, fast-forward the default branch, and land or park leftover work. |
+| [`rust-dev-setup`](skills/rust-dev-setup/SKILL.md) | Set up or retune a Rust repo's CI (a fast PR check plus a nightly run) and local hooks (small `target/`, rustfmt on edit, pre-commit), after a short grill on each choice. |
+| [`work-map`](skills/work-map/SKILL.md) | Draw a project's work items in Done / Now / Next / Later / Open lanes (`.work/work-map.json` rendered to `.work/work-map.html`). |
 
-Tests: `node --test skills/work-map/tests/*.test.js`. `skills/git-tidy/evals/` holds its eval cases.
+## Works with grill-plan-ship
+
+These skills pair with **[grill-plan-ship (GPS)](https://github.com/rtonneau/grill-plan-ship)**, a resumable workflow that takes a change through design, plan, implementation and delivery, with its session state kept on disk. `work-map` reads GPS sessions and Ideas to fill its lanes. BUMPS does not require GPS.
+
+```text
+/plugin marketplace add rtonneau/grill-plan-ship
+/plugin install grill-plan-ship@grill-plan-ship
+```
 
 ## Layout
 
@@ -29,19 +50,26 @@ Tests: `node --test skills/work-map/tests/*.test.js`. `skills/git-tidy/evals/` h
 .claude-plugin/
   plugin.json        # plugin manifest
   marketplace.json   # lets this repo act as its own marketplace
+assets/              # README artwork
 skills/
   <skill-name>/
     SKILL.md         # frontmatter: name, description
-    ...              # optional scripts, references, assets
+    scripts/         # optional helpers the skill runs
+    references/      # optional docs the skill loads on demand
+    assets/          # optional templates
+    evals/           # optional eval cases
+    tests/           # optional script tests
 ```
 
-## Adding a skill
+## Contributing
 
-1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter.
-2. Bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
-3. Commit and push, then run `/plugin marketplace update bumps` to pick it up.
+1. Add `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter.
+2. Add a row to the Skills table above.
+3. Bump `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and the version badge.
+4. Run the tests: `node --test skills/work-map/tests/*.test.js`.
+5. Commit and push, then run `/plugin marketplace update bumps`.
 
-For local development, load the working copy directly:
+To try a working copy without installing it:
 
 ```text
 claude --plugin-dir /path/to/BUMPS
@@ -49,4 +77,4 @@ claude --plugin-dir /path/to/BUMPS
 
 ## License
 
-MIT
+[MIT](LICENSE). The colours are taken from the UNamur logo.

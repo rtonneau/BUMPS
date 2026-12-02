@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
+  <title id="t">BUMPS</title>
+  <desc id="d">BUMP + Skills: Claude Code skills for software development at the University of Namur</desc>
+  <rect width="1200" height="260" fill="#41454F"/>
+  <rect width="1200" height="8" fill="#4EB848"/>
+  <rect x="80" y="70" width="10" height="120" fill="#4EB848"/>
+  <text x="120" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#FFFFFF" letter-spacing="4">BUMP<tspan fill="#4EB848">S</tspan></text>
+  <text x="124" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#EEEFF0">Claude Code skills for software development · University of Namur</text>
+  <rect y="252" width="1200" height="8" fill="#5A6065"/>
+</svg>
