@@ -1,0 +1,14 @@
+{
+  "name": "claude-skills",
+  "displayName": "Claude Skills",
+  "version": "0.1.0",
+  "description": "A collection of custom Claude Code skills, packaged as one plugin.",
+  "author": {
+    "name": "rtonneau",
+    "url": "https://github.com/rtonneau"
+  },
+  "homepage": "https://github.com/rtonneau/claude-skills",
+  "repository": "https://github.com/rtonneau/claude-skills",
+  "license": "MIT",
+  "keywords": ["skills"]
+}
