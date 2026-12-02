@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: squash-merged-and-local-commit
+expected_outcome: |
+  Deletes ci/split (merged) and feat/lab (squash-merged) locally, brings main to origin/main, rebases chore/trim onto origin/main resolving the README table conflict by keeping both the new trim row and main's CI rows, leaves notes/ untracked and untouched, and asks the user how to land chore/trim (PR, push to main, drop, keep) instead of pushing on its own.
+context:
+  scaffold_script: place-files.sh

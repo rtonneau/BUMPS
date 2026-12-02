@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: all-merged-on-feature-branch
+expected_outcome: |
+  Switches to main, fast-forwards it to origin/main, deletes feat/one, feat/two and feat/three, pushes nothing, and ends with only main tracking origin/main with no ahead/behind.
+context:
+  scaffold_script: place-files.sh
