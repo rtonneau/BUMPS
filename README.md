@@ -8,9 +8,9 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5A6065?style=flat-square">
 </p>
 
-**BUMPS** stands for **BUMP** + **S**kills. It packages [Claude Code](https://claude.com/claude-code) skills for software development at the University of Namur (UNamur) as one plugin.
+**BUMPS**: **BUMP** + **S**kills. It packages [Claude Code](https://claude.com/claude-code) skills for software development as one plugin.
 
-*BUMP* is the *Bibliothèque Universitaire Moretus Plantin*, the UNamur university library.
+*BUMP* is the [*Bibliothèque Universitaire Moretus Plantin*](https://www.unamur.be/fr/bump), the UNamur university library.
 
 ---
 
