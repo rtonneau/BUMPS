@@ -64,7 +64,7 @@ skills/
 
 ## Contributing
 
-1. Add `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter.
+1. Add `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter, following the skill rules in [AGENTS.md](AGENTS.md) (`SKILL.md` under 200 lines, description starting with "Use when", references one level deep, evals for skills that act).
 2. Add a row to the Skills table above.
 3. Bump `version` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and the version badge.
 4. Run the tests: `node --test skills/work-map/tests/*.test.js`.
