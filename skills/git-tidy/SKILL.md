@@ -86,6 +86,7 @@ Ask the user (one question, with the options below, recommending one) when:
   1. *PR, then merge* (recommended when the repo uses PRs or protects the default
      branch): push the branch, open a PR, merge when checks pass, delete the branch
      locally and on the remote.
+     If checks are red, hand the PR to `bumps:ci-doctor` instead of fixing CI inline.
   2. *Push straight to the default branch*: `git checkout <default> && git merge
      --ff-only <branch> && git push <remote> <default>`, then `git branch -d <branch>`.
      If the push is rejected (branch protection, required checks), fall back to option 1
