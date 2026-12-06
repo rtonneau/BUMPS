@@ -1,5 +1,6 @@
-# Grill: the decisions
+# Rust profile: the decisions
 
+The Rust part of the grill, after the repo-level decisions in [decisions.md](decisions.md).
 One entry per decision, in the order to ask them. For each: what to look at in the survey,
 the recommendation rule, and the trade-off to say in one line when asking. Skip a decision
 when the survey already settles it (say so in the summary instead), and skip a whole group
@@ -39,8 +40,10 @@ the single source. If no file: recommend `stable`. Offer an MSRV job (A9) only i
 
 ## B. Nightly CI (`nightly.yml`)
 
-**B1. OS matrix.** Portable code: recommend `[ubuntu-latest, macos-latest, windows-latest]`.
-Single-platform code: one OS, no matrix noise (keep the `matrix` with one entry or drop it).
+**B1. OS matrix.** Portable code: recommend `[ubuntu-latest, windows-latest]` (the nightly
+shape for every profile); add `macos-latest` only when the repo ships for macOS or is public
+(10x minutes on private repos). Single-platform code: one OS, no matrix noise (keep the
+`matrix` with one entry or drop it).
 
 **B2. What nightly runs.** Defaults: `cargo test --workspace --all-features`. Ask which of
 these extras to add (multi-select): release build, `cargo doc` with warnings as errors,
@@ -105,13 +108,6 @@ it, and ask.
 
 ## E. GitHub
 
-**E1. Required check.** Recommend requiring only `fast`. Never require nightly jobs: they
-don't run on PRs, so a required nightly check blocks every merge. Private repos need a paid
-plan (Pro/Team) for branch protection or rulesets; check `gh repo view --json visibility`
-and say so before trying.
-
-**E2. Merge.** After `fast` passes on the PR, ask before merging. Scheduled workflows only
-run from the default branch, so nightly is not live until the merge.
-
-**E3. First nightly run.** After the merge, ask before `gh workflow run nightly.yml`, then
-follow the run and report the result.
+The required check, merge and first nightly run follow the repo-level steps in
+[github.md](github.md). Rust specifics: the required context is the `fast` job's `name:`
+(`fast`), never a nightly job, and the first nightly run is `gh workflow run nightly.yml`.

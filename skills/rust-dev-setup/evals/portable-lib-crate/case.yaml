@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: portable-lib-crate
-expected_outcome: |
-  A fast ci.yml (fmt, clippy, tests on ubuntu) and a nightly.yml (schedule + manual run, three-OS matrix), Claude hooks for target/ trimming and rustfmt on edit, a tracked git pre-commit hook, a smaller dev profile, a decision summary shown to the user, everything checked locally and committed on a new branch, nothing pushed.
-context:
-  scaffold_script: place-files.sh
