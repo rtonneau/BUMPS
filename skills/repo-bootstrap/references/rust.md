@@ -4,7 +4,37 @@ The Rust part of the grill, after the repo-level decisions in [decisions.md](dec
 One entry per decision, in the order to ask them. For each: what to look at in the survey,
 the recommendation rule, and the trade-off to say in one line when asking. Skip a decision
 when the survey already settles it (say so in the summary instead), and skip a whole group
-the user left out of scope.
+the user left out of scope. Templates: `assets/rust/github/` (workflows) and
+`assets/rust/hooks/`.
+
+Contents: Detect and survey · Templates · A. Fast CI · B. Nightly CI · C. Local: build size ·
+D. Local: hooks · E. GitHub · Checks (step 4)
+
+## Detect and survey
+
+On top of SKILL.md step 1:
+
+- `Cargo.toml`: workspace members and `default-members`, edition, `rust-version`,
+  `[features]`, existing `[profile.*]`. Library or binary crates.
+- Platform: `cfg(windows)`/`cfg(unix)`, Windows-only deps, `.cargo/config.toml`
+  (`build.target`, `target-dir`), `rust-toolchain.toml`.
+- Sizes and timings: `du -sm target`; time `cargo test --lib` and `cargo test` if the user
+  is fine waiting (say how long a cold build may take first).
+- Tools: `command -v cargo-sweep rustfmt gh`.
+
+## Templates
+
+Fill the placeholders from the decisions below:
+
+| Template | Goes to | Notes |
+|---|---|---|
+| `assets/rust/github/ci.yml` | `.github/workflows/ci.yml` | The `fast` job: fmt, clippy, tests. |
+| `assets/rust/github/nightly.yml` | `.github/workflows/nightly.yml` | One `full` job plus the extras chosen in B2. |
+| `assets/rust/hooks/trim-target.sh` or `.ps1` | `.claude/hooks/` | Per D1. Commit `.sh` with mode 100755 (`git update-index --chmod=+x`). |
+| `assets/rust/hooks/rustfmt-edit.sh` or `.ps1` | `.claude/hooks/` | `__EDITION__` from `Cargo.toml`. |
+| `assets/rust/hooks/settings.json` | `.claude/settings.json` | **Merge** into an existing file: keep every other key and hook. Drop the entries the user declined. PowerShell scripts: see D1 for the command. |
+| `assets/rust/hooks/pre-commit` | `.githooks/pre-commit` | Mode 100755. Then `git config core.hooksPath .githooks` (local config, so tell the user each clone needs it once). |
+| (none) | `Cargo.toml` `[profile.dev]` | Per C1, with a one-line comment on why and how to get full debug info back. |
 
 ## A. Fast CI (`ci.yml`, runs on every PR)
 
@@ -111,3 +141,15 @@ it, and ask.
 The required check, merge and first nightly run follow the repo-level steps in
 [github.md](github.md). Rust specifics: the required context is the `fast` job's `name:`
 (`fast`), never a nightly job, and the first nightly run is `gh workflow run nightly.yml`.
+
+## Checks (step 4)
+
+On top of SKILL.md step 4:
+
+- Run the trim hook twice: with `TARGET_LIMIT_MB` far above the current size (it must print
+  nothing and exit 0), then, if the user agrees to lose part of the build cache, with the
+  real budget.
+- Feed the rustfmt hook a sample JSON on stdin (`{"tool_input":{"file_path":"<a .rs
+  file>"}}`) and check it exits 0 and leaves a formatted file formatted.
+- Run the pre-commit hook once (`.githooks/pre-commit`).
+- If you changed the dev profile, rebuild and run the tests: they must still pass.

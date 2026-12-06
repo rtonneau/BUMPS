@@ -12,7 +12,7 @@ the user left out of scope. Templates: `assets/python/ci.yml`, `assets/python/ni
   `poetry.lock`. A `pyproject.toml` that only holds tool config (ruff, black) counts
   only when the repo has `*.py` sources; otherwise ask, as in SKILL.md's detection rules.
   Next to those: a `pyproject.toml` next to `Cargo.toml` is usually maturin
-  or PyO3 glue: say it is a Rust and Python repo (see "Several languages" in SKILL.md).
+  or PyO3 glue: say it is a Rust and Python repo (see [several-languages.md](several-languages.md)).
 - Manager: `uv.lock` or `[tool.uv]` means uv; `poetry.lock` means Poetry (keep it: replace
   the install step with `pipx install poetry` and `poetry install`); only `requirements.txt`
   means pip.
