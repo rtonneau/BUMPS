@@ -1,0 +1,19 @@
+// Goes to .markdownlint-cli2.jsonc at the repo root. Start permissive, tighten later:
+// a first run that fails on every old file teaches nobody anything.
+{
+  "config": {
+    "default": true,
+    // Line length: prose is written one paragraph per line in most repos.
+    "MD013": false,
+    // Inline HTML (badges, <details>, <br>) is common in READMEs.
+    "MD033": false,
+    // A file does not have to start with a top-level heading (skill reference files, includes).
+    "MD041": false
+  },
+  // Dependencies, generated output and tool state are not documentation. Add the repo's
+  // own (build/, dist/, .work/, a vendored folder, a CHANGELOG written by a release tool).
+  "ignores": [
+    "**/node_modules/**",
+    "**/.scratch/**"
+  ]
+}

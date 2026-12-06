@@ -1,6 +1,7 @@
 # Repo-level decisions
 
-The first part of the grill, before the profile's own questions (Rust: [rust.md](rust.md)).
+The first part of the grill, before the questions of each detected profile (the files in the Profiles table of
+[SKILL.md](../SKILL.md#profiles)).
 Same rules as the profile files: one entry per decision, in order; look at the survey, apply
 the recommendation rule, say the trade-off in one line when asking. Skip a decision the survey
 already settles (say so in the summary) and every group the user left out of scope (`repo`,
@@ -44,5 +45,6 @@ Windows and Linux). The profile asks the questions that tune it (runner, scope, 
 
 ## Order of the questions
 
-R2 to R4 for a new repo, then R5 to R7, then the profile's A to D (Rust), then the push and
-merge steps in [github.md](github.md), each of which waits for its own yes.
+R2 to R4 for a new repo, then R5 to R7, then each detected profile's groups, in its file's
+order (see the Profiles table in [SKILL.md](../SKILL.md#profiles)), then the push and merge
+steps in [github.md](github.md), each of which waits for its own yes.

@@ -1,0 +1,61 @@
+name: Nightly
+
+# The heavy checks. Scheduled runs only start from the default branch. Run it by hand from
+# the Actions tab (Nightly > Run workflow) or with `gh workflow run nightly.yml`.
+on:
+  schedule:
+    - cron: "__CRON__" # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # issues: write   # only with the open-an-issue-on-failure job below
+
+jobs:
+  # One language in the repo: keep the id `full`. Several languages: rename to `full-python`
+  # (and the name below to `full-python (...)`), one job per language in this file.
+  full:
+    name: full (${{ matrix.os }}, py${{ matrix.python-version }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Default: ubuntu-latest, windows-latest. Add macos-latest only when the repo asks for it
+        # (10x minutes on private repos). Platform-specific code: keep only the OS it runs on.
+        os: [__NIGHTLY_OS_LIST__]
+        # Default: the lowest and the highest supported version, e.g. "3.10", "3.13".
+        python-version: [__PYTHON_VERSIONS__]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: uv sync --locked __UV_EXTRAS__
+      # With pip instead of uv: actions/setup-python@v7 with python-version: ${{ matrix.python-version }},
+      # then `python -m pip install ...` (the dev tools too) and drop the `uv run ` prefix below.
+      # pytest has to be a dev dependency or extra, as in ci.yml (`uv add --dev pytest`).
+      - name: Tests (whole suite)
+        run: uv run pytest
+      # - name: Lint (the fast job already runs it; repeat only for a platform-specific rule set)
+      #   run: uv run ruff check .
+      # - name: Build the distribution
+      #   run: uv build
+
+  # Extra jobs chosen in the grill go here (dependency audit, docs build, latest-dependencies run, ...).
+
+  # Only if the grill chose "open an issue when nightly fails":
+  # report-failure:
+  #   needs: [full]
+  #   if: failure() && github.event_name == 'schedule'
+  #   runs-on: ubuntu-latest
+  #   permissions: { issues: write }
+  #   steps:
+  #     - env:
+  #         GH_TOKEN: ${{ github.token }}
+  #         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  #       run: |
+  #         gh issue create --repo "${{ github.repository }}" \
+  #           --title "Nightly failed on $(date -u +%F)" \
+  #           --body "Run: $RUN_URL"

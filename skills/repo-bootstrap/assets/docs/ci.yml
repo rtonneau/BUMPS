@@ -1,0 +1,70 @@
+name: CI
+
+# Fast checks on every pull request and every push to the default branch. The heavy work
+# runs in nightly.yml.
+on:
+  pull_request:
+    # ready_for_review: drafts are skipped, so run again when a PR leaves draft.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [__DEFAULT_BRANCH__]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    name: fast
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Rules and ignores live in .markdownlint-cli2.jsonc (assets/docs/markdownlint-cli2.jsonc).
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: "**/*.md"
+
+      # Local links only (relative paths and #anchors): no network, so a slow or flaky site
+      # never turns a PR red. External URLs are checked in nightly.yml. lychee does not read
+      # the markdownlint ignores: add `--exclude-path` for Markdown that is not documentation
+      # (e.g. `--exclude-path '\.work/'`, one flag per path, regex).
+      - name: Links (local files)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --include-fragments --no-progress "**/*.md"
+          fail: true
+          # Do not fail a repo that has no link yet.
+          failIfEmpty: false
+
+      # Claude plugin / skills repo only (a .claude-plugin/ folder exists); delete otherwise.
+      - name: Plugin manifests parse
+        shell: bash
+        run: |
+          node -e "
+          const fs = require('fs');
+          for (const f of fs.readdirSync('.claude-plugin').filter(n => n.endsWith('.json'))) {
+            JSON.parse(fs.readFileSync('.claude-plugin/' + f, 'utf8'));
+            console.log('ok', f);
+          }"
+      - name: Skill front matter
+        shell: bash
+        run: |
+          node -e "
+          const fs = require('fs'), path = require('path');
+          let bad = 0;
+          for (const d of fs.existsSync('skills') ? fs.readdirSync('skills') : []) {
+            const f = path.join('skills', d, 'SKILL.md');
+            if (!fs.existsSync(f)) continue;
+            const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(f, 'utf8'));
+            if (!m || !/^name:/m.test(m[1]) || !/^description:/m.test(m[1])) {
+              console.error(f + ': front matter needs name and description');
+              bad = 1;
+            }
+          }
+          process.exit(bad);"

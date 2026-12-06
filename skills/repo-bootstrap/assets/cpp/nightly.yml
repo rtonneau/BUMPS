@@ -1,0 +1,69 @@
+name: Nightly
+
+# The heavy checks. Scheduled runs only start from the default branch. Run it by hand from
+# the Actions tab (Nightly > Run workflow) or with `gh workflow run nightly.yml`.
+on:
+  schedule:
+    - cron: "__CRON__" # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # issues: write   # only with the open-an-issue-on-failure job below
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+  # VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.vcpkg-cache   # see ci.yml (vcpkg notes there)
+
+jobs:
+  # One language in the repo: keep the id `full`. Several languages: rename to `full-cpp`
+  # (and the name below to `full-cpp (...)`), one job per language in this file.
+  full:
+    name: full (${{ matrix.os }}, ${{ matrix.build-type }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Default: ubuntu-latest, windows-latest. Add macos-latest only when the repo asks for it
+        # (10x minutes on private repos). Platform-specific code: keep only the OS it builds on.
+        os: [__NIGHTLY_OS_LIST__]
+        # Default: Release and Debug (Debug turns on assertions and different code paths).
+        build-type: [__BUILD_TYPES__]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      # - uses: actions/cache@v6          # vcpkg binary cache, see ci.yml
+      #   (its mkdir step needs `shell: bash` here too: this job also runs on Windows)
+      # System packages: add a per-OS step guarded by `if: runner.os == 'Linux'` (apt-get),
+      # `'macOS'` (brew) or `'Windows'` (choco / vcpkg).
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=${{ matrix.build-type }}
+          __CMAKE_OPTIONS__
+        # vcpkg: add `shell: bash` to this step and `-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake`
+        # (not `${{ env.VCPKG_INSTALLATION_ROOT }}`: that context does not hold it)
+      # --config / -C matter on multi-config generators (Visual Studio on Windows, Xcode);
+      # single-config generators (Makefiles, Ninja) ignore them and use CMAKE_BUILD_TYPE.
+      - name: Build
+        run: cmake --build build --config ${{ matrix.build-type }} --parallel
+      - name: Tests (whole suite)
+        run: ctest --test-dir build -C ${{ matrix.build-type }} --output-on-failure --parallel
+      # Sanitizers (Linux only; add as a separate job or an `include:` entry):
+      #   -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+
+  # Extra jobs chosen in the grill go here (sanitizers, clang-tidy, cppcheck, install test, ...).
+
+  # Only if the grill chose "open an issue when nightly fails":
+  # report-failure:
+  #   needs: [full]
+  #   if: failure() && github.event_name == 'schedule'
+  #   runs-on: ubuntu-latest
+  #   permissions: { issues: write }
+  #   steps:
+  #     - env:
+  #         GH_TOKEN: ${{ github.token }}
+  #         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  #       run: |
+  #         gh issue create --repo "${{ github.repository }}" \
+  #           --title "Nightly failed on $(date -u +%F)" \
+  #           --body "Run: $RUN_URL"

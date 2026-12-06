@@ -1,6 +1,6 @@
 ---
 name: repo-bootstrap
-description: "Set up a GitHub repo, new or existing, in one short round of questions: create and publish it (gh repo create, visibility), protect the default branch with the fast CI check required, delete branches on merge, write or update CLAUDE.md and AGENTS.md, and add CI as a fast PR check on Linux plus a nightly Windows and Linux matrix. For Rust it also sets up a dev profile and hooks that keep target/ small (cargo sweep), rustfmt on Claude's edits and a git pre-commit hook. Retunes a repo that already has some of this: finds what is there, proposes only what is missing or out of date, never overwrites. Use when the user starts a project and wants it on GitHub with protection, agent docs and CI, asks to set up or split CI into fast and nightly, complains that target/ is huge, wants fmt and clippy run before commits, or says /repo-bootstrap, even if they only name one of these parts. Not for fixing one failing CI run (use ci-doctor), not for GitLab or other CI systems."
+description: "Set up a GitHub repo, new or existing, in one short round of questions: create and publish it (gh repo create, visibility), protect the default branch with the fast CI check required, delete branches on merge, write or update CLAUDE.md and AGENTS.md, and add CI as a fast PR check on Linux plus a nightly Windows and Linux matrix. Profiles: Rust, Python, Node and TypeScript, C++ with CMake, Markdown or Claude plugin repos; several can apply. Rust also gets a dev profile and hooks (cargo sweep, rustfmt, pre-commit). Retunes a repo that has some of this: proposes only what is missing, never overwrites. Use when the user starts a project and wants it on GitHub with protection, agent docs and CI, asks to set up or split CI into fast and nightly, complains that target/ is huge, wants fmt and clippy before commits, or says /repo-bootstrap. Not for fixing one failing CI run (use ci-doctor), not for GitLab or other CI systems."
 argument-hint: "[repo | ci | local | all]"
 ---
 
@@ -43,7 +43,8 @@ GitHub steps cannot run; say how to log in and carry on with the local parts.
 - GitHub state, if there is a remote: `gh repo view --json
   visibility,defaultBranchRef,deleteBranchOnMerge,nameWithOwner`; `gh api
   repos/OWNER/REPO/rulesets`; the protection on the default branch if the API allows it.
-- Language: which profile applies (see [Profiles](#profiles)); several can apply.
+- Language: which profile or profiles apply (the detection rules in [Profiles](#profiles));
+  several can.
 - Existing setup: `.github/workflows/*`, `.claude/settings.json` and `.claude/hooks/`,
   `git config core.hooksPath`, `.githooks/`, `.husky/`, `lefthook.yml`,
   `.pre-commit-config.yaml`.
@@ -57,8 +58,8 @@ user wants to change.
 ## 2. Grill
 
 One short round of questions: the repo-level decisions in
-[references/decisions.md](references/decisions.md), then the profile's decisions
-(Rust: [references/rust.md](references/rust.md)), each in its file's order. For each decision:
+[references/decisions.md](references/decisions.md), then each detected profile's decisions
+(the file in the [Profiles](#profiles) table), each in its file's order. For each decision:
 
 - Ask **one question at a time**, with your recommendation first and the reason from the
   survey ("the code has `cfg(windows)` only, so the fast job runs on `windows-latest`").
@@ -85,8 +86,8 @@ choices; keep comments that explain why a line is there.
 
 | Template | Goes to | Notes |
 |---|---|---|
-| the profile's `ci.yml` | `.github/workflows/ci.yml` | The CI shape below. Split an old all-in-one `ci.yml`: keep `fast` here, move its heavy jobs to nightly, don't drop them. |
-| the profile's `nightly.yml` | `.github/workflows/nightly.yml` | One `full` job on the OS matrix, plus the extras chosen in the grill. |
+| the profile's `ci.yml` | `.github/workflows/ci.yml` | The CI shape below. Split an old all-in-one `ci.yml`: keep `fast` here, move its heavy jobs to nightly, don't drop them. Several profiles: see [Several languages](#several-languages). |
+| the profile's `nightly.yml` | `.github/workflows/nightly.yml` | One `full` job on the OS matrix, plus the extras chosen in the grill. Several profiles: one `full-<lang>` job each. |
 | `assets/agent-docs/AGENTS.md` | `AGENTS.md` (and `CLAUDE.md`) | Per [references/agent-docs.md](references/agent-docs.md): create what is missing, update what exists. |
 | the profile's hook assets | `.claude/hooks/`, `.githooks/` | See the profile. |
 
@@ -107,7 +108,9 @@ Every profile follows the same shape, so a reader meets the same two files in an
   `matrix.os` of `ubuntu-latest` and `windows-latest` with `fail-fast: false`; the whole test
   suite plus the extras the grill chose. Add `macos-latest` only when the repo ships for
   macOS or is public. Code that only builds on one OS keeps just that OS (and the `fast`
-  job runs there too); say so in the summary.
+  job runs there too); say so in the summary. A profile may add a second matrix axis
+  (Python or Node versions, C++ build types) and extra jobs (the docs profile's external
+  link check).
 - Nightly jobs are never required checks: they do not run on PRs, so requiring one blocks
   every merge.
 
@@ -118,7 +121,8 @@ Evidence before claims:
 - Parse each workflow (`python -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" FILE`
   or `actionlint` if installed).
 - Run the `fast` job's commands exactly as written in `ci.yml` (same flags and target).
-- Run the profile's other checks (for Rust: the list under [Profiles](#profiles)).
+- Run the profile's other checks: Rust, the list in its [Rust](#rust) section; every other
+  profile, the "Checks (step 4)" section of its reference file.
 
 Report what passed and what you could not run (no `gh`, no Linux machine for the `.sh`
 hooks on a Windows box, ...).
@@ -145,13 +149,34 @@ If the PR's `fast` check fails, that is a job for `ci-doctor`.
 
 A profile is one language's part of the setup: how to detect it, its questions, its CI
 templates and its local checks. This section is the index; add a row here and the files it
-points to when a language is added.
+points to when a language is added. Rust's workflows sit in `assets/rust/github/`; the other
+profiles keep `ci.yml` and `nightly.yml` directly in `assets/<profile>/`.
 
-| Profile | Detect | Questions | Templates |
+| Profile | Detect (any of) | Questions | Templates |
 |---|---|---|---|
 | Rust | `Cargo.toml` | [references/rust.md](references/rust.md) | `assets/rust/` |
+| Python | `pyproject.toml`, `requirements*.txt`, `setup.py`, `Pipfile`, `uv.lock` | [references/python.md](references/python.md) | `assets/python/` |
+| Node and TypeScript | `package.json` (with `tsconfig.json`: TypeScript steps on) | [references/node.md](references/node.md) | `assets/node/` |
+| C++ | `CMakeLists.txt` | [references/cpp.md](references/cpp.md) | `assets/cpp/` |
+| Docs and plugin | a `.claude-plugin/` folder, or mostly Markdown and none of the manifests above | [references/docs.md](references/docs.md) | `assets/docs/` |
 
-**Rust.** Survey, on top of step 1:
+**Detection.** Look for the manifests at the repo root first, then one or two levels down
+(`crates/*/`, `web/`, `python/`, a `CMakeLists.txt` in `src/`). The fine print:
+
+- A manifest that only configures tooling for another language's repo (a `package.json` for
+  commit hooks in a Rust crate, a `pyproject.toml` that holds only ruff settings) does not
+  make a profile: ask before adding it.
+- The docs profile is the main one when no code manifest exists. A `.claude-plugin/` folder
+  always adds it, next to any code profile. In a code repo with a `docs/` folder, offer it
+  as an extra and recommend no unless the Markdown matters (published docs, skill files).
+- No match (Go, Java, .NET, Make-only, ...): see [Other languages](#other-languages).
+
+Only Rust has local hooks, a dev profile and a size budget; the other profiles are CI only
+(plus an optional pre-commit hook), so their `local` scope is almost empty.
+
+### Rust
+
+Survey, on top of step 1:
 
 - `Cargo.toml`: workspace members and `default-members`, edition, `rust-version`,
   `[features]`, existing `[profile.*]`. Library or binary crates.
@@ -183,10 +208,48 @@ Rust checks, on top of step 4:
 - Run the pre-commit hook once (`.githooks/pre-commit`).
 - If you changed the dev profile, rebuild and run the tests: they must still pass.
 
-**Other languages.** No profile is bundled yet. Do the repo-level steps (settings, agent
-docs), then offer a `fast` and `nightly` pair that follows [the CI shape](#the-ci-shape),
-built from the repo's own build and test commands, and say plainly that it is not a tested
-template.
+### Other languages
+
+No profile is bundled for the language (Go, Java, .NET, Make-only, ...). Do the repo-level
+steps (settings, agent docs), then offer a `fast` and `nightly` pair that follows
+[the CI shape](#the-ci-shape), built from the repo's own build and test commands (start from
+the closest bundled `ci.yml`), and say plainly that it is not a tested template. A repo with
+a bundled language plus an unsupported one: the bundled profile for its part, the repo's own
+commands as extra steps of the same `fast` job.
+
+### Several languages
+
+A repo with more than one profile still gets one `ci.yml` and one `nightly.yml`, and **one
+required check, `fast`**. The rule:
+
+- **`ci.yml`: one `fast` job with the steps of every profile, one after the other**, cheapest
+  first (docs lint, format and lint, then build and tests). One job means one runner start,
+  one name to require and a protection rule that never changes when a language is added or
+  removed. Put each step's `working-directory:` when its language lives in a subfolder; move
+  workflow-wide `env:` (Rust's `RUSTFLAGS`) onto the steps that need it, so it does not leak
+  into the other languages. Take the `fast` job's setup steps from each template once.
+- When one language needs another runner, or the combined job exceeds ~5 minutes (say it
+  with the numbers), split into one job per language (`fast-rust`, `fast-node`, ...) plus
+  an aggregator that is the only required check, and keep its `name:` as `fast`:
+
+  ```yaml
+  fast:
+    name: fast
+    needs: [fast-rust, fast-node]
+    if: always() && github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
+  ```
+
+- **`nightly.yml`: one job per language**, `full-rust`, `full-python`, ... each on its own
+  `matrix.os` (a language may keep one OS while another runs two). Jobs share the triggers,
+  the cron and the optional `report-failure` job (list every `full-*` in its `needs`).
+- Ask the grill questions once per profile, but each repo-level and shared question once
+  (draft PRs, cron time, failure notice, default branch).
+- Retuning: add the new language's steps to the existing `fast` and its job to nightly,
+  keep what is there (see [references/retune.md](references/retune.md)).
 
 ## Finish
 

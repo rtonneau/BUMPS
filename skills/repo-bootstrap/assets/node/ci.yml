@@ -1,0 +1,47 @@
+name: CI
+
+# Fast checks on every pull request and every push to the default branch. The heavy work
+# runs in nightly.yml.
+on:
+  pull_request:
+    # ready_for_review: drafts are skipped, so run again when a PR leaves draft.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [__DEFAULT_BRANCH__]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    name: fast
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # `node-version-file: .nvmrc` (or .node-version) when the repo has one; else a version.
+          node-version: "__NODE_VERSION__"
+          cache: npm
+      # pnpm or yarn repo (pnpm-lock.yaml, yarn.lock): enable corepack before setup-node's
+      # cache, and swap `npm ci` / `npm run` below for the repo's package manager.
+      - name: Install
+        run: npm ci
+      # `--if-present` skips a script the package.json does not define instead of failing.
+      - name: Lint
+        run: npm run lint --if-present
+      # TypeScript repo only (tsconfig.json exists); delete otherwise.
+      - name: Typecheck
+        run: npx tsc --noEmit
+      # Tests, pick one and delete the other:
+      #  - the repo's own script (it may build first or pick a runner):
+      - name: Tests
+        run: npm test
+      #  - no test script: Node's built-in runner (Node 20+; finds *.test.js and test/ files):
+      # - name: Tests
+      #   run: node --test __FAST_TEST_SCOPE__

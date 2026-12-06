@@ -26,7 +26,7 @@ jobs:
         os: [__NIGHTLY_OS_LIST__]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         # with: { targets: ... }   # if the project pins a target
       - uses: Swatinem/rust-cache@v2

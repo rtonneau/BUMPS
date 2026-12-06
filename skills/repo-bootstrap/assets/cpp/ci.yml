@@ -1,0 +1,59 @@
+name: CI
+
+# Fast checks on every pull request and every push to the default branch. The heavy work
+# runs in nightly.yml.
+on:
+  pull_request:
+    # ready_for_review: drafts are skipped, so run again when a PR leaves draft.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [__DEFAULT_BRANCH__]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+  # vcpkg (optional, only when the repo has a vcpkg.json manifest or links vcpkg ports).
+  # Hosted runners ship vcpkg and export VCPKG_INSTALLATION_ROOT as a shell variable (it is
+  # NOT in the `env` context, so `${{ env.VCPKG_INSTALLATION_ROOT }}` is empty). Use it from
+  # a `shell: bash` step as `$VCPKG_INSTALLATION_ROOT`; a manifest is installed at configure
+  # time. Uncomment the line below, and add the toolchain flag to the configure step.
+  # VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.vcpkg-cache
+
+jobs:
+  fast:
+    name: fast
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # vcpkg binary cache between runs (with the vcpkg option above):
+      # - run: mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+      #   shell: bash   # mkdir -p breaks under pwsh on Windows
+      # - uses: actions/cache@v6
+      #   with:
+      #     path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+      #     key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json') }}
+      # System packages the project needs and the runner lacks:
+      # - run: sudo apt-get update && sudo apt-get install -y __APT_PACKAGES__
+
+      # With a CMakePresets.json, use `cmake --preset __PRESET__` / `cmake --build --preset __PRESET__`
+      # / `ctest --preset __PRESET__` instead of the three commands below.
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          __CMAKE_OPTIONS__
+        # vcpkg: add `shell: bash` to this step and `-DCMAKE_TOOLCHAIN_FILE=$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake`
+        # to the command, ahead of the other options.
+      - name: Build
+        run: cmake --build build --parallel
+      # With no tests registered ctest passes silently; add `--no-tests=error` to make a
+      # missing enable_testing() a failure.
+      - name: Tests
+        run: ctest --test-dir build --output-on-failure --parallel __FAST_TEST_SCOPE__   # e.g. `-L fast` or `-E slow`; delete if the whole suite is quick
