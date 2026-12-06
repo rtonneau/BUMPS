@@ -110,6 +110,30 @@
         "ticket": "02-repo-bootstrap-rust-profile",
         "commit": "e994c21"
       }
+    },
+    {
+      "at": "2026-12-06T12:16:22.553Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/03-repo-bootstrap-language-profiles.md",
+        "03-implement/03-repo-bootstrap-language-profiles/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "03-repo-bootstrap-language-profiles"
+      }
+    },
+    {
+      "at": "2026-12-06T12:28:09.802Z",
+      "event": "ticket_done",
+      "phase": "ship",
+      "files": [
+        "03-implement/03-repo-bootstrap-language-profiles/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "03-repo-bootstrap-language-profiles",
+        "commit": "d431f82"
+      }
     }
   ],
   "current_phase": "ship",
