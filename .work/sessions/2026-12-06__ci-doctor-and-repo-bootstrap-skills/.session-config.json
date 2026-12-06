@@ -134,9 +134,33 @@
         "ticket": "03-repo-bootstrap-language-profiles",
         "commit": "d431f82"
       }
+    },
+    {
+      "at": "2026-12-06T12:28:14.303Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/04-wire-up-docs.md",
+        "03-implement/04-wire-up-docs/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "04-wire-up-docs"
+      }
+    },
+    {
+      "at": "2026-12-06T12:29:08.394Z",
+      "event": "ticket_done",
+      "phase": "finish-pending",
+      "files": [
+        "03-implement/04-wire-up-docs/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "04-wire-up-docs",
+        "commit": "5c36c31"
+      }
     }
   ],
-  "current_phase": "ship",
+  "current_phase": "finish-pending",
   "git": {
     "branch": "feat/ci-doctor-repo-bootstrap",
     "base_branch": "main",
