@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+bash "$(dirname "$0")/files/make-repo.sh" >/dev/null 2>&1
+cd work

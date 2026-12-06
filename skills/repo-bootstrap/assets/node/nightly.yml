@@ -1,0 +1,59 @@
+name: Nightly
+
+# The heavy checks. Scheduled runs only start from the default branch. Run it by hand from
+# the Actions tab (Nightly > Run workflow) or with `gh workflow run nightly.yml`.
+on:
+  schedule:
+    - cron: "__CRON__" # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # issues: write   # only with the open-an-issue-on-failure job below
+
+jobs:
+  # One language in the repo: keep the id `full`. Several languages: rename to `full-node`
+  # (and the name below to `full-node (...)`), one job per language in this file.
+  full:
+    name: full (${{ matrix.os }}, node ${{ matrix.node-version }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Default: ubuntu-latest, windows-latest. Add macos-latest only when the repo asks for it
+        # (10x minutes on private repos). Platform-specific code: keep only the OS it runs on.
+        os: [__NIGHTLY_OS_LIST__]
+        # Default: the lowest supported and the current LTS, e.g. "20", "24".
+        node-version: [__NODE_VERSIONS__]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build --if-present
+      # The whole suite, the same command as the fast job without its narrowing.
+      - name: Tests (whole suite)
+        run: npm test
+      # - name: Audit
+      #   run: npm audit --audit-level=high
+
+  # Extra jobs chosen in the grill go here (npm audit, bundle size, e2e, ...).
+
+  # Only if the grill chose "open an issue when nightly fails":
+  # report-failure:
+  #   needs: [full]
+  #   if: failure() && github.event_name == 'schedule'
+  #   runs-on: ubuntu-latest
+  #   permissions: { issues: write }
+  #   steps:
+  #     - env:
+  #         GH_TOKEN: ${{ github.token }}
+  #         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  #       run: |
+  #         gh issue create --repo "${{ github.repository }}" \
+  #           --title "Nightly failed on $(date -u +%F)" \
+  #           --body "Run: $RUN_URL"

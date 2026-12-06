@@ -1,0 +1,55 @@
+name: CI
+
+# Fast checks on every pull request and every push to the default branch. The heavy work
+# runs in nightly.yml.
+on:
+  pull_request:
+    # ready_for_review: drafts are skipped, so run again when a PR leaves draft.
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [__DEFAULT_BRANCH__]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    name: fast
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Install, option uv (recommended: fast, reads requires-python / .python-version).
+      # Keep it when the repo has a uv.lock or no lock at all; drop `--locked` without a uv.lock.
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      # ruff and pytest must be installed by this step: declared in `[dependency-groups] dev`
+      # (uv sync installs that group by default) or in an extra (`--all-extras`). If the survey
+      # found neither, ask before running `uv add --dev ruff pytest` (it edits pyproject.toml
+      # and uv.lock), or call the tools as `uvx ruff ...` and keep pytest in a dev group.
+      - name: Install
+        run: uv sync --locked __UV_EXTRAS__   # e.g. `--all-extras` or `--group dev`; delete if none
+      # Install, option pip (when the repo has requirements.txt and no pyproject-managed env):
+      # - uses: actions/setup-python@v7
+      #   with:
+      #     python-version: "__PYTHON_VERSION__"
+      #     cache: pip
+      # - name: Install
+      #   # The dev tools too: ruff and pytest come from a dev requirements file or the `dev` extra.
+      #   run: python -m pip install -r requirements.txt -r requirements-dev.txt   # or: python -m pip install -e ".[dev]"
+
+      # With uv the tools run as `uv run <tool>`; with pip drop the `uv run ` prefix.
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Lint
+        run: uv run ruff check .
+      # - name: Types   # only if the repo already uses a type checker
+      #   run: uv run mypy .   # or: uv run pyright
+      - name: Tests
+        run: uv run pytest __FAST_TEST_SCOPE__   # e.g. `-m "not slow"` or `tests/unit`; delete if the whole suite is quick

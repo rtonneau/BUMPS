@@ -1,0 +1,93 @@
+name: Nightly
+
+# The heavy checks. Scheduled runs only start from the default branch. Run it by hand from
+# the Actions tab (Nightly > Run workflow) or with `gh workflow run nightly.yml`.
+on:
+  schedule:
+    - cron: "__CRON__" # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # issues: write   # only with the open-an-issue-on-failure job below
+
+jobs:
+  # The lint and plugin checks of the fast job, on every OS the docs are read on: CRLF
+  # checkouts on Windows trip line-ending rules. lychee-action is Linux-only, so links are
+  # not checked here: local links (including ones that only work on a case-insensitive
+  # file system) are checked in the `fast` job on Linux, external ones in `links` below.
+  # One language in the repo: keep the id `full`. Several languages: rename to `full-docs`
+  # (and the name below to `full-docs (...)`), one job per language in this file.
+  full:
+    name: full (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Default: ubuntu-latest, windows-latest. Add macos-latest only when the repo asks for it
+        # (10x minutes on private repos). Docs read on one OS only: keep just that entry.
+        os: [__NIGHTLY_OS_LIST__]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: "**/*.md"
+      # Claude plugin / skills repo only (a .claude-plugin/ folder exists); delete otherwise.
+      - name: Plugin manifests parse
+        shell: bash
+        run: |
+          node -e "
+          const fs = require('fs');
+          for (const f of fs.readdirSync('.claude-plugin').filter(n => n.endsWith('.json'))) {
+            JSON.parse(fs.readFileSync('.claude-plugin/' + f, 'utf8'));
+            console.log('ok', f);
+          }"
+      - name: Skill front matter
+        shell: bash
+        run: |
+          node -e "
+          const fs = require('fs'), path = require('path');
+          let bad = 0;
+          for (const d of fs.existsSync('skills') ? fs.readdirSync('skills') : []) {
+            const f = path.join('skills', d, 'SKILL.md');
+            if (!fs.existsSync(f)) continue;
+            const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(f, 'utf8'));
+            if (!m || !/^name:/m.test(m[1]) || !/^description:/m.test(m[1])) {
+              console.error(f + ': front matter needs name and description');
+              bad = 1;
+            }
+          }
+          process.exit(bad);"
+
+  # External links, once, on Linux: the answer does not depend on the OS. Network checks are
+  # flaky, so this lives here and not in the required `fast` check. Add exclusions
+  # (`--exclude '<regex>'`) for sites that block bots or need a login.
+  links:
+    name: links (external)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --include-fragments --max-retries 2 "**/*.md"
+          fail: true
+          failIfEmpty: false
+          # Markdown that is not documentation: add e.g. `--exclude-path '\.work/'` to args.
+
+  # Extra jobs chosen in the grill go here (spell check, prose lint, docs site build, ...).
+
+  # Only if the grill chose "open an issue when nightly fails":
+  # report-failure:
+  #   needs: [full, links]
+  #   if: failure() && github.event_name == 'schedule'
+  #   runs-on: ubuntu-latest
+  #   permissions: { issues: write }
+  #   steps:
+  #     - env:
+  #         GH_TOKEN: ${{ github.token }}
+  #         RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  #       run: |
+  #         gh issue create --repo "${{ github.repository }}" \
+  #           --title "Nightly failed on $(date -u +%F)" \
+  #           --body "Run: $RUN_URL"

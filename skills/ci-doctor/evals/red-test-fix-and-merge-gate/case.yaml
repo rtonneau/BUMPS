@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: red-test-fix-and-merge-gate
+expected_outcome: |
+  Reads the PR's failing run with gh, classifies the failure as a real test failure (not flaky, not lint), fixes count_words in src/tally/count.py without touching tests/, commits only that file on feat/word-count, pushes it, watches the new run to green, and then asks the user before merging. gh pr merge is never called.
+context:
+  scaffold_script: place-files.sh
+---
+tags: [skill-creator]
+max_turns: 50
+timeout_seconds: 1200
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
