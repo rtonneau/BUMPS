@@ -62,6 +62,30 @@
       "detail": {
         "tickets": 4
       }
+    },
+    {
+      "at": "2026-12-06T10:14:42.960Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/01-ci-doctor-skill.md",
+        "03-implement/01-ci-doctor-skill/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-ci-doctor-skill"
+      }
+    },
+    {
+      "at": "2026-12-06T10:20:23.215Z",
+      "event": "ticket_done",
+      "phase": "ship",
+      "files": [
+        "03-implement/01-ci-doctor-skill/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-ci-doctor-skill",
+        "commit": "55e315b"
+      }
     }
   ],
   "current_phase": "ship",
@@ -70,5 +94,6 @@
     "base_branch": "main",
     "branch_created_at": "2026-12-06T10:14:41.869Z",
     "pr_url": null
-  }
+  },
+  "ship_mode": "delegate"
 }
