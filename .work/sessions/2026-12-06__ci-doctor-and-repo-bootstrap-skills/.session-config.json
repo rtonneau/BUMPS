@@ -158,14 +158,47 @@
         "ticket": "04-wire-up-docs",
         "commit": "5c36c31"
       }
+    },
+    {
+      "at": "2026-12-06T12:29:21.469Z",
+      "event": "changelog_written",
+      "phase": "finish-pending",
+      "detail": {
+        "bump": "minor"
+      }
+    },
+    {
+      "at": "2026-12-06T12:29:31.161Z",
+      "event": "pr_opened",
+      "phase": "finish-pending",
+      "detail": {
+        "url": "https://github.com/rtonneau/BUMPS/pull/2"
+      }
+    },
+    {
+      "at": "2026-12-06T12:29:25.133Z",
+      "event": "session_finished",
+      "phase": "finished",
+      "files": [
+        "INDEX.md"
+      ]
     }
   ],
-  "current_phase": "finish-pending",
+  "current_phase": "finished",
   "git": {
     "branch": "feat/ci-doctor-repo-bootstrap",
     "base_branch": "main",
     "branch_created_at": "2026-12-06T10:14:41.869Z",
-    "pr_url": null
+    "pr_url": "https://github.com/rtonneau/BUMPS/pull/2"
   },
-  "ship_mode": "delegate"
+  "ship_mode": "delegate",
+  "changelog": {
+    "bump": "minor",
+    "floor": "minor",
+    "reason": null,
+    "bullets": 1,
+    "path": ".work/changelog/2026-12-06__ci-doctor-and-repo-bootstrap-skills.md",
+    "written_at": "2026-12-06T12:29:21.460Z"
+  },
+  "finished_at": "2026-12-06T12:29:25.133Z"
 }
