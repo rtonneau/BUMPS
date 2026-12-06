@@ -86,6 +86,30 @@
         "ticket": "01-ci-doctor-skill",
         "commit": "55e315b"
       }
+    },
+    {
+      "at": "2026-12-06T10:20:23.832Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/02-repo-bootstrap-rust-profile.md",
+        "03-implement/02-repo-bootstrap-rust-profile/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-repo-bootstrap-rust-profile"
+      }
+    },
+    {
+      "at": "2026-12-06T10:25:45.973Z",
+      "event": "ticket_done",
+      "phase": "ship",
+      "files": [
+        "03-implement/02-repo-bootstrap-rust-profile/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-repo-bootstrap-rust-profile",
+        "commit": "e994c21"
+      }
     }
   ],
   "current_phase": "ship",
