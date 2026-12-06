@@ -15,8 +15,8 @@ plugin or skills repos (a `.claude-plugin/` folder, `skills/*/SKILL.md`), like t
 - Detect: no code manifest (`Cargo.toml`, `pyproject.toml`, `package.json`,
   `CMakeLists.txt`) and mostly `*.md` files; or a `.claude-plugin/` folder
   (`plugin.json`, `marketplace.json`), `skills/`, `commands/`, `agents/`. A plugin repo that
-  also ships scripts in another language has several profiles: see "Several languages" in
-  SKILL.md.
+  also ships scripts in another language has several profiles: see
+  [several-languages.md](several-languages.md).
 - Markdown: how many files, any `.markdownlint*` or `.markdownlint-cli2.*` config,
   `.vale.ini`, `cspell.json`, a docs site generator (`mkdocs.yml`, `docusaurus.config.*`,
   `book.toml`): a site generator wants its own build step as a nightly extra.

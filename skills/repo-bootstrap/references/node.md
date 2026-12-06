@@ -8,8 +8,8 @@ the user left out of scope. Templates: `assets/node/ci.yml`, `assets/node/nightl
 
 ## Detect and survey
 
-- Detect: `package.json` at the root (or in a subfolder: a monorepo, see "Several languages"
-  in SKILL.md). A `package.json` that only holds tooling for a repo of another language
+- Detect: `package.json` at the root (or in a subfolder: a monorepo, see
+  [several-languages.md](several-languages.md)). A `package.json` that only holds tooling for a repo of another language
   (a docs site, commit hooks) does not make it a Node project: ask.
 - Package manager: `package-lock.json` means npm (`npm ci`); `pnpm-lock.yaml` means pnpm,
   `yarn.lock` yarn, `bun.lock` bun. Without any lockfile, `npm ci` fails: recommend

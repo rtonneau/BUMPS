@@ -8,9 +8,9 @@ the user left out of scope. Templates: `assets/cpp/ci.yml`, `assets/cpp/nightly.
 
 ## Detect and survey
 
-- Detect: `CMakeLists.txt` at the root (or in a subfolder, see "Several languages" in
-  SKILL.md). `Makefile`-only, Meson or Bazel repos are not covered by this profile: fall back
-  to "Other languages" in SKILL.md.
+- Detect: `CMakeLists.txt` at the root (or in a subfolder, see
+  [several-languages.md](several-languages.md)). `Makefile`-only, Meson or Bazel repos are not covered by this profile: fall back
+  to "Other languages" in [several-languages.md](several-languages.md).
 - CMake: `cmake_minimum_required`, `enable_testing()`/`add_test`/`include(CTest)`,
   `CMakePresets.json` (use its presets in CI), `option()` switches, `FetchContent`,
   `find_package` calls (the dependencies CI must provide).

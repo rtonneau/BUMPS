@@ -6,6 +6,9 @@ failing step (the workflow file is the truth) before running a recipe, and prefe
 project's own wrapper (`make lint`, `just check`, `npm run lint`, `xtask`) over the raw tool
 when the workflow uses one.
 
+Contents: Classes and log patterns (Flaky · Lint / format · Test · Toolchain / environment) ·
+Fix recipes (Rust · Python · Node / TypeScript · C++ / CMake · Docs repos)
+
 ## Classes and log patterns
 
 ### Flaky (re-run the failed jobs once)
