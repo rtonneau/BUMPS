@@ -2,11 +2,12 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.6.0 (2026-12-08)
 
 - Added: `ci-doctor` skill: triage and fix the red GitHub Actions checks on a pull request, then ask before merging.
 - Added: `repo-bootstrap` skill: set up or retune a GitHub repo (create/publish, branch protection, delete-on-merge, AGENTS.md/CLAUDE.md, fast PR and nightly CI) with Rust, Python, Node/TS, C++/CMake and docs/plugin profiles.
 - Removed: `rust-dev-setup` skill (breaking). Use the Rust profile of `repo-bootstrap` instead.
+- `git-tidy` now hands a pull request with red checks to `ci-doctor` instead of fixing CI inline.
 
 ## 0.5.0 (2026-12-02)
 
