@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-41454F?style=flat-square">
+  <img alt="Version 0.7.0" src="https://img.shields.io/badge/version-0.7.0-41454F?style=flat-square">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-4EB848?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5A6065?style=flat-square">
 </p>

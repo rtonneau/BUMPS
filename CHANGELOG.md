@@ -2,7 +2,7 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.7.0 (2026-12-09)
 
 - Added: `codebase-simplifier` skill: review a codebase for removable or duplicate code, or apply behavior-preserving reductions verified against the project's existing tests and CI, with an eval.
 
