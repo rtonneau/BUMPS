@@ -32,6 +32,7 @@ The skills are then available as `bumps:<skill-name>`. To update:
 | Skill | Use it to |
 | --- | --- |
 | [`ci-doctor`](skills/ci-doctor/SKILL.md) | Fix a pull request's red GitHub Actions checks: read the failing runs, fix them on the PR branch, watch until green, then ask before merging. |
+| [`codebase-simplifier`](skills/codebase-simplifier/SKILL.md) | Review or apply behavior-preserving code reductions using the project's existing tests and CI. |
 | [`git-tidy`](skills/git-tidy/SKILL.md) | Clean up git branches so local and origin match: delete merged and squash-merged branches, fast-forward the default branch, and land or park leftover work. |
 | [`repo-bootstrap`](skills/repo-bootstrap/SKILL.md) | Set up or retune a GitHub repo: create and publish it, protect the default branch, delete branches on merge, write AGENTS.md/CLAUDE.md, and add a fast PR check plus nightly Windows/Linux CI (Rust, Python, Node/TS, C++/CMake and docs/plugin profiles). |
 | [`work-map`](skills/work-map/SKILL.md) | Draw a project's work items in Done / Now / Next / Later / Open lanes (`.work/work-map.json` rendered to `.work/work-map.html`). |
