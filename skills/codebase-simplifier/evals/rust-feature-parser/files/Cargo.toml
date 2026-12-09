@@ -1,0 +1,13 @@
+[package]
+name = "taglist"
+version = "0.3.0"
+edition = "2021"
+description = "Parse tag lists into normalized tags."
+license = "MIT"
+
+[features]
+default = []
+# Accepts the old `tags: a; b; c` input format still sent by v1 clients.
+legacy-input = []
+
+[dependencies]

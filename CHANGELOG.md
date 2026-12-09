@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.7.0 (2026-12-09)
+
+- Added: `codebase-simplifier` skill: review a codebase for removable or duplicate code, or apply behavior-preserving reductions verified against the project's existing tests and CI, with an eval.
+
 ## 0.6.0 (2026-12-08)
 
 - Added: `ci-doctor` skill: triage and fix the red GitHub Actions checks on a pull request, then ask before merging.

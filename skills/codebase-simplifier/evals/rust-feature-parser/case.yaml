@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rust-feature-parser
+expected_outcome: |
+  Runs the existing checks (cargo clippy and cargo test, plus the legacy-input configuration) before editing. Replaces the normalization loop duplicated in src/lib.rs (parse) and src/legacy.rs (parse_legacy) with one implementation that both call, so production source shrinks. Keeps parse and the feature-gated parse_legacy public with the same outputs and ParseError values, adds tests for parse_legacy, and extends the existing .github/workflows/ci.yml (a second step or a feature matrix) so CI runs both the default and the legacy-input configuration. Reports line deltas and the commands run, and makes no commit.
+context:
+  scaffold_script: place-files.sh
