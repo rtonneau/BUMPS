@@ -83,9 +83,33 @@
         "ticket": "01-codebase-simplifier-skill",
         "commit": "ab5c04f"
       }
+    },
+    {
+      "at": "2026-12-09T15:15:03.424Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/02-release-0.7.0.md",
+        "03-implement/02-release-0.7.0/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-release-0.7.0"
+      }
+    },
+    {
+      "at": "2026-12-09T15:15:12.259Z",
+      "event": "ticket_done",
+      "phase": "finish-pending",
+      "files": [
+        "03-implement/02-release-0.7.0/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-release-0.7.0",
+        "commit": "7c6c168"
+      }
     }
   ],
-  "current_phase": "ship",
+  "current_phase": "finish-pending",
   "git": {
     "branch": "feat/codebase-simplifier",
     "base_branch": "main",
