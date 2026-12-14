@@ -1,0 +1,154 @@
+{
+  "session_id": "2026-12-14__step-by-step-guide-skill",
+  "feature_name": "step-by-step-guide-skill",
+  "scratch_dir": ".scratch/tests/2026-12-14__step-by-step-guide-skill",
+  "created_at": "2026-12-14T12:57:53.804Z",
+  "template_version": 2,
+  "history": [
+    {
+      "at": "2026-12-14T12:57:53.804Z",
+      "event": "session_started",
+      "phase": "grill",
+      "files": [
+        "01-grill/resume.md"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:06:17.095Z",
+      "event": "auto_started",
+      "phase": "grill",
+      "detail": {
+        "target": "finish",
+        "steps": "write:grill → plan → write:plan → ship → finish"
+      }
+    },
+    {
+      "at": "2026-12-14T13:06:38.231Z",
+      "event": "grill_written",
+      "phase": "plan-not-started",
+      "files": [
+        "01-grill/resume.md"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:06:41.172Z",
+      "event": "plan_started",
+      "phase": "plan",
+      "files": [
+        "02-plan/plan.md"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:07:20.826Z",
+      "event": "branch_created",
+      "phase": "plan",
+      "detail": {
+        "branch": "feat/walkthrough-skill",
+        "base": "main"
+      }
+    },
+    {
+      "at": "2026-12-14T13:07:20.851Z",
+      "event": "plan_written",
+      "phase": "ship",
+      "files": [
+        "02-plan/plan.md",
+        "02-plan/tickets/01-walkthrough-skill.md",
+        "02-plan/tickets/02-eval-and-readme.md"
+      ],
+      "detail": {
+        "tickets": 2
+      }
+    },
+    {
+      "at": "2026-12-14T13:07:26.902Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/01-walkthrough-skill.md",
+        "03-implement/01-walkthrough-skill/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-walkthrough-skill"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:01.353Z",
+      "event": "ticket_done",
+      "phase": "ship",
+      "files": [
+        "03-implement/01-walkthrough-skill/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-walkthrough-skill",
+        "commit": "1971215"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:05.029Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/02-eval-and-readme.md",
+        "03-implement/02-eval-and-readme/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-eval-and-readme"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:35.514Z",
+      "event": "ticket_done",
+      "phase": "finish-pending",
+      "files": [
+        "03-implement/02-eval-and-readme/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-eval-and-readme",
+        "commit": "358e274"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:42.418Z",
+      "event": "changelog_written",
+      "phase": "finish-pending",
+      "detail": {
+        "bump": "minor"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:48.654Z",
+      "event": "pr_opened",
+      "phase": "finish-pending",
+      "detail": {
+        "url": "https://github.com/rtonneau/BUMPS/pull/5"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:43.004Z",
+      "event": "session_finished",
+      "phase": "finished",
+      "files": [
+        "INDEX.md"
+      ]
+    }
+  ],
+  "start_commit": "14df29d7a62b89610ce027a1b3796b3bda32b120",
+  "current_phase": "finished",
+  "git": {
+    "branch": "feat/walkthrough-skill",
+    "base_branch": "main",
+    "branch_created_at": "2026-12-14T13:07:20.826Z",
+    "pr_url": "https://github.com/rtonneau/BUMPS/pull/5"
+  },
+  "ship_mode": "inline",
+  "changelog": {
+    "bump": "minor",
+    "floor": "minor",
+    "reason": null,
+    "bullets": 1,
+    "path": ".work/changelog/2026-12-14__step-by-step-guide-skill.md",
+    "written_at": "2026-12-14T13:09:42.409Z"
+  },
+  "finished_at": "2026-12-14T13:09:43.004Z"
+}
