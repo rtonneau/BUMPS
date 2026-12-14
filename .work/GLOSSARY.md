@@ -19,6 +19,16 @@ _Avoid_: the other words people use for it
 
 ## Language
 
+### git-tidy
+
+**Uncommitted work**:
+Edits to tracked files and untracked files in the working tree, as `git status` shows them. git-tidy offers to land it but never stages it before the user answers.
+_Avoid_: dirty tree, local changes, leftovers
+
+**Risky file**:
+An untracked file the agent leaves out of the proposed commits unless the user includes it: a likely secret, a large binary nothing in the repo references, or build output that should be ignored.
+_Avoid_: suspicious file, unsafe file
+
 ### walkthrough
 
 **Walkthrough**:
