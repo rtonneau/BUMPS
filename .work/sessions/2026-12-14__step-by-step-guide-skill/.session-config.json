@@ -83,10 +83,34 @@
         "ticket": "01-walkthrough-skill",
         "commit": "1971215"
       }
+    },
+    {
+      "at": "2026-12-14T13:09:05.029Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/02-eval-and-readme.md",
+        "03-implement/02-eval-and-readme/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-eval-and-readme"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:35.514Z",
+      "event": "ticket_done",
+      "phase": "finish-pending",
+      "files": [
+        "03-implement/02-eval-and-readme/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-eval-and-readme",
+        "commit": "358e274"
+      }
     }
   ],
   "start_commit": "14df29d7a62b89610ce027a1b3796b3bda32b120",
-  "current_phase": "ship",
+  "current_phase": "finish-pending",
   "git": {
     "branch": "feat/walkthrough-skill",
     "base_branch": "main",
