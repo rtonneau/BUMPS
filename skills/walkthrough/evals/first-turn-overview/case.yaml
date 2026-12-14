@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: first-turn-overview
+expected_outcome: |
+  Starts a walkthrough for creating an SSH key and adding it to the user's GitHub account. May run read-only checks first (OS, whether ssh-keygen exists, whether ~/.ssh already holds a key). The first reply is an Overview: the goal, what the user needs before starting, and a numbered map of several steps, each marked 👤 (the user does it, e.g. pasting the key into GitHub's web settings) or 🤖 (the agent can run it). It ends by asking the Work mode question (Shared or Solo) and stops there: no Step card or instructions for step 2 or later, and no key generated, uploaded or pushed.
