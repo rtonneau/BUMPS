@@ -2,9 +2,11 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.8.0 (2026-12-14)
 
 - Changed: `git-tidy` now asks what to do with uncommitted work (tracked edits and untracked files): it proposes logical commits, leaves risky files out by default, and offers commit + PR, commit + push, commit locally or leave untouched.
+- Added: `git-tidy` eval case `uncommitted-work-on-synced-main`.
+- Added: `walkthrough` skill: guides you through any task in chat, one Step card per turn, after an Overview with a numbered map of the steps. It checks each result before moving on, adds recovery steps when you are stuck, runs the steps it can when you choose Shared mode, and offers to save the guide as Markdown at the end. Ships with an eval.
 
 ## 0.7.0 (2026-12-09)
 
