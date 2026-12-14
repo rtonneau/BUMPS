@@ -2,6 +2,10 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- Changed: `git-tidy` now asks what to do with uncommitted work (tracked edits and untracked files): it proposes logical commits, leaves risky files out by default, and offers commit + PR, commit + push, commit locally or leave untouched.
+
 ## 0.7.0 (2026-12-09)
 
 - Added: `codebase-simplifier` skill: review a codebase for removable or duplicate code, or apply behavior-preserving reductions verified against the project's existing tests and CI, with an eval.

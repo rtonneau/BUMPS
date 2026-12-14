@@ -1,0 +1,155 @@
+{
+  "session_id": "2026-12-14__git-tidy-ask-to-commit-leftovers",
+  "feature_name": "git-tidy-ask-to-commit-leftovers",
+  "scratch_dir": ".scratch/tests/2026-12-14__git-tidy-ask-to-commit-leftovers",
+  "created_at": "2026-12-14T13:12:20.333Z",
+  "template_version": 2,
+  "history": [
+    {
+      "at": "2026-12-14T13:12:20.333Z",
+      "event": "session_started",
+      "phase": "grill",
+      "files": [
+        "01-grill/resume.md"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:20:37.437Z",
+      "event": "grill_written",
+      "phase": "plan-not-started",
+      "files": [
+        "01-grill/resume.md"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:20:37.575Z",
+      "event": "plan_started",
+      "phase": "plan",
+      "files": [
+        "02-plan/plan.md"
+      ]
+    },
+    {
+      "at": "2026-12-14T13:21:15.065Z",
+      "event": "auto_started",
+      "phase": "plan",
+      "detail": {
+        "target": "finish",
+        "steps": "write:plan → ship → finish",
+        "shipMode": "delegate"
+      }
+    },
+    {
+      "at": "2026-12-14T13:21:15.385Z",
+      "event": "branch_created",
+      "phase": "plan",
+      "detail": {
+        "branch": "feat/git-tidy-land-uncommitted-work",
+        "base": "main"
+      }
+    },
+    {
+      "at": "2026-12-14T13:21:15.416Z",
+      "event": "plan_written",
+      "phase": "ship",
+      "files": [
+        "02-plan/plan.md",
+        "02-plan/tickets/01-skill-text.md",
+        "02-plan/tickets/02-eval-case.md"
+      ],
+      "detail": {
+        "tickets": 2
+      }
+    },
+    {
+      "at": "2026-12-14T13:21:18.345Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/01-skill-text.md",
+        "03-implement/01-skill-text/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-skill-text"
+      }
+    },
+    {
+      "at": "2026-12-14T13:22:04.966Z",
+      "event": "ticket_done",
+      "phase": "ship",
+      "files": [
+        "03-implement/01-skill-text/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-skill-text",
+        "commit": "1fb7a24"
+      }
+    },
+    {
+      "at": "2026-12-14T13:22:05.446Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/02-eval-case.md",
+        "03-implement/02-eval-case/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-eval-case"
+      }
+    },
+    {
+      "at": "2026-12-14T13:22:57.839Z",
+      "event": "ticket_done",
+      "phase": "finish-pending",
+      "files": [
+        "03-implement/02-eval-case/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "02-eval-case",
+        "commit": "4aad76d"
+      }
+    },
+    {
+      "at": "2026-12-14T13:23:04.325Z",
+      "event": "changelog_written",
+      "phase": "finish-pending",
+      "detail": {
+        "bump": "minor"
+      }
+    },
+    {
+      "at": "2026-12-14T13:23:11.350Z",
+      "event": "pr_opened",
+      "phase": "finish-pending",
+      "detail": {
+        "url": "https://github.com/rtonneau/BUMPS/pull/6"
+      }
+    },
+    {
+      "at": "2026-12-14T13:23:04.990Z",
+      "event": "session_finished",
+      "phase": "finished",
+      "files": [
+        "INDEX.md"
+      ]
+    }
+  ],
+  "start_commit": "ccc5dd59b2e42c962a06355c1a6e0ed8ea3e46bd",
+  "current_phase": "finished",
+  "git": {
+    "branch": "feat/git-tidy-land-uncommitted-work",
+    "base_branch": "main",
+    "branch_created_at": "2026-12-14T13:21:15.385Z",
+    "pr_url": "https://github.com/rtonneau/BUMPS/pull/6"
+  },
+  "ship_mode": "delegate",
+  "changelog": {
+    "bump": "minor",
+    "floor": "minor",
+    "reason": null,
+    "bullets": 1,
+    "path": ".work/changelog/2026-12-14__git-tidy-ask-to-commit-leftovers.md",
+    "written_at": "2026-12-14T13:23:04.315Z"
+  },
+  "finished_at": "2026-12-14T13:23:04.990Z"
+}

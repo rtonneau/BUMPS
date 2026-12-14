@@ -1,6 +1,6 @@
 ---
 name: git-tidy
-description: "Use when asked to clean up, tidy or sync git branches so local and origin match: delete branches that are already merged (including squash-merged PR branches whose remote is gone), bring the default branch up to date, prune stale remote-tracking refs, and land or park the leftover unmerged work. Triggers on phrases like 'clean up git', 'sync local and origin', 'only keep main', 'delete merged branches', 'branches are a mess', 'one branch on both sides', or after a PR merge when the user wants the repo back to a clean main. Not for rewriting history of a shared branch, recovering lost commits, or resolving a single merge conflict on its own."
+description: "Use when asked to clean up, tidy or sync git branches so local and origin match: delete branches that are already merged (including squash-merged PR branches whose remote is gone), bring the default branch up to date, prune stale remote-tracking refs, and land or park the leftover unmerged and uncommitted work. Triggers on phrases like 'clean up git', 'sync local and origin', 'only keep main', 'delete merged branches', 'branches are a mess', 'one branch on both sides', or after a PR merge when the user wants the repo back to a clean main. Not for rewriting history of a shared branch, recovering lost commits, or resolving a single merge conflict on its own."
 ---
 
 # git-tidy
@@ -49,11 +49,11 @@ plan involves a question (step 4) anyway; otherwise just proceed with the safe s
 
 ## 2. Protect what is not committed
 
-- **Untracked files**: never stage, commit, stash, clean or delete them. They are
-  carried across checkouts; just mention they are still there at the end.
-- **Tracked changes** on the current branch: stop before any checkout or rebase and ask
-  (commit them, stash them, or leave the branch alone). Don't stash silently: a
-  forgotten stash is how work gets lost.
+- **Uncommitted work** (tracked edits and untracked files): never stage, commit, stash,
+  clean, delete or push it before the user answers the uncommitted-work question in
+  step 4. Untracked files are carried across checkouts, so they never block one.
+  Tracked edits can block a checkout or rebase: ask that question first, before the
+  checkout or rebase. Don't stash silently: a forgotten stash is how work gets lost.
 - Existing **stashes** and **worktrees**: report them, don't drop or remove them.
 
 ## 3. Safe local steps (no need to ask)
@@ -79,7 +79,19 @@ default branch:
 
 ## 4. Ask before anything outward-facing or lossy
 
-Ask the user (one question, with the options below, recommending one) when:
+Ask the user (one question per item below, all in the same question-tool call,
+recommending one option each) when:
+
+- **Uncommitted work** exists. Group the files into logical commits and show each in
+  the question (files and message). List **risky files** (likely secrets, large
+  binaries nothing references, build output) separately and leave them out by default;
+  the user can include them. Options:
+  1. *Commit, then PR and merge* (recommended by the same rule as for unmerged local
+     work below).
+  2. *Commit, then push to the default branch*. If the push is rejected, fall back to
+     option 1 and tell the user why.
+  3. *Commit locally only*.
+  4. *Leave it untouched*.
 
 - **Unmerged local work** exists (`local-only`, `gone-unmerged`, or a default branch
   ahead of the remote). Name the branch and its commits. Options:
@@ -111,5 +123,7 @@ Re-run the survey (or `git fetch --prune && git branch -vv && git branch -r`) an
 
 Report briefly: what was deleted (and why it was safe: merged / squash-merged with the
 PR), how far the default branch moved, how leftover work was landed (with commit ids),
-any conflict you resolved and how, and what you left alone (untracked files, stashes,
-other worktrees, unmerged remote branches). If something was not done, say so.
+any conflict you resolved and how, and what you left alone (uncommitted work the user chose to leave, stashes,
+other worktrees, unmerged remote branches). For uncommitted work, give the commit ids,
+where they landed (PR, default branch or local branch) and the **risky files** left out.
+If something was not done, say so.
