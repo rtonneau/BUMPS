@@ -60,6 +60,30 @@
       "detail": {
         "tickets": 2
       }
+    },
+    {
+      "at": "2026-12-14T13:21:18.345Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/01-skill-text.md",
+        "03-implement/01-skill-text/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-skill-text"
+      }
+    },
+    {
+      "at": "2026-12-14T13:22:04.966Z",
+      "event": "ticket_done",
+      "phase": "ship",
+      "files": [
+        "03-implement/01-skill-text/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-skill-text",
+        "commit": "1fb7a24"
+      }
     }
   ],
   "start_commit": "ccc5dd59b2e42c962a06355c1a6e0ed8ea3e46bd",
@@ -69,5 +93,6 @@
     "base_branch": "main",
     "branch_created_at": "2026-12-14T13:21:15.385Z",
     "pr_url": null
-  }
+  },
+  "ship_mode": "delegate"
 }
