@@ -59,6 +59,30 @@
       "detail": {
         "tickets": 2
       }
+    },
+    {
+      "at": "2026-12-14T13:07:26.902Z",
+      "event": "ticket_started",
+      "phase": "ship",
+      "files": [
+        "02-plan/tickets/01-walkthrough-skill.md",
+        "03-implement/01-walkthrough-skill/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-walkthrough-skill"
+      }
+    },
+    {
+      "at": "2026-12-14T13:09:01.353Z",
+      "event": "ticket_done",
+      "phase": "ship",
+      "files": [
+        "03-implement/01-walkthrough-skill/commit-log.md"
+      ],
+      "detail": {
+        "ticket": "01-walkthrough-skill",
+        "commit": "1971215"
+      }
     }
   ],
   "start_commit": "14df29d7a62b89610ce027a1b3796b3bda32b120",
@@ -68,5 +92,6 @@
     "base_branch": "main",
     "branch_created_at": "2026-12-14T13:07:20.826Z",
     "pr_url": null
-  }
+  },
+  "ship_mode": "inline"
 }
