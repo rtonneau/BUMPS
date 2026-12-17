@@ -1,0 +1,34 @@
+name: Nightly
+
+# The heavy checks. Scheduled runs only start from the default branch. Run it by hand from
+# the Actions tab (Nightly > Run workflow) or with `gh workflow run nightly.yml`.
+on:
+  schedule:
+    - cron: "30 3 * * *" # UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  full:
+    name: full (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Default: ubuntu-latest, windows-latest. Add macos-latest only when the repo asks for it
+        # (10x minutes on private repos). Platform-specific code: keep only the OS it builds on.
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests (all features, whole workspace)
+        run: cargo test --workspace --all-features
+
+

@@ -1,0 +1,11 @@
+[package]
+name = "tally"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+# Smaller target/: line numbers in backtraces only. Full info for one build:
+# CARGO_PROFILE_DEV_DEBUG=full cargo build
+[profile.dev]
+debug = "line-tables-only"

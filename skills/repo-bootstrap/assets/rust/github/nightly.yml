@@ -13,6 +13,9 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # Use every core here: overrides the `jobs` limit .cargo/config.toml sets for workstations.
+  CARGO_BUILD_JOBS: default
+  # __CI_TEST_THREADS__  (`RUST_TEST_THREADS: 4`, only if .cargo/config.toml sets it; else delete)
   RUSTFLAGS: -D warnings
 
 jobs:

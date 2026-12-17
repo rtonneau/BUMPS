@@ -8,7 +8,7 @@ the user left out of scope. Templates: `assets/rust/github/` (workflows) and
 `assets/rust/hooks/`.
 
 Contents: Detect and survey · Templates · A. Fast CI · B. Nightly CI · C. Local: build size ·
-D. Local: hooks · E. GitHub · Checks (step 4)
+D. Local: hooks · E. Local: CPU · F. GitHub · Retune checks · Checks (step 4)
 
 ## Detect and survey
 
@@ -18,6 +18,10 @@ On top of SKILL.md step 1:
   `[features]`, existing `[profile.*]`. Library or binary crates.
 - Platform: `cfg(windows)`/`cfg(unix)`, Windows-only deps, `.cargo/config.toml`
   (`build.target`, `target-dir`), `rust-toolchain.toml`.
+- Limits already set: `[build] jobs`, `target-dir` and `[env]` in `.cargo/config.toml` and in
+  the user-wide `~/.cargo/config.toml`; `CARGO_BUILD_JOBS`, `CARGO_TARGET_DIR`.
+- Machine: logical CPUs (`nproc`), and `git worktree list` (each worktree has its own
+  `target/`).
 - Sizes and timings: `du -sm target`; time `cargo test --lib` and `cargo test` if the user
   is fine waiting (say how long a cold build may take first).
 - Tools: `command -v cargo-sweep rustfmt gh`.
@@ -34,7 +38,8 @@ Fill the placeholders from the decisions below:
 | `assets/rust/hooks/rustfmt-edit.sh` or `.ps1` | `.claude/hooks/` | `__EDITION__` from `Cargo.toml`. |
 | `assets/rust/hooks/settings.json` | `.claude/settings.json` | **Merge** into an existing file: keep every other key and hook. Drop the entries the user declined. PowerShell scripts: see D1 for the command. |
 | `assets/rust/hooks/pre-commit` | `.githooks/pre-commit` | Mode 100755. Then `git config core.hooksPath .githooks` (local config, so tell the user each clone needs it once). |
-| (none) | `Cargo.toml` `[profile.dev]` | Per C1, with a one-line comment on why and how to get full debug info back. |
+| `assets/rust/cargo-config.toml` | `.cargo/config.toml` | Per E1 and E2. **Merge** into an existing file: keep `build.target` and the rest. |
+| (none) | `Cargo.toml` `[profile.dev]` and `[profile.dev.package."*"]` | Per C1, with a one-line comment on why and how to get full debug info back. |
 
 ## A. Fast CI (`ci.yml`, runs on every PR)
 
@@ -93,12 +98,19 @@ template (opens an issue on a failed scheduled run), or a Slack step if they use
 
 ## C. Local: build size
 
-**C1. Dev-profile debug info.** Options: `"line-tables-only"` (file:line in panics and
+**C1. Dev-profile debug info.** Two settings. For the repo's own crates, options: `"line-tables-only"` (file:line in panics and
 backtraces; debuggers lose variables), `0`/`false` (smallest, no line info), keep full.
 Recommend `"line-tables-only"`; the user can get full info for one session with
 `CARGO_PROFILE_DEV_DEBUG=full`. If `[profile.dev]` already sets `debug`, show it and ask
 whether to keep it. On Linux/macOS, `split-debuginfo = "unpacked"` also helps; MSVC already
 writes `.pdb` files, so skip it there.
+For dependencies, recommend none at all: nobody steps through them, and `"*"` matches every
+dependency but no workspace member.
+
+```toml
+[profile.dev.package."*"]
+debug = false
+```
 
 **C2. Size budget for `target/`.** Measure the current size (`du -sm target`). Rule of
 thumb from the user: if a cold build takes a few minutes, 5-10 GB is reasonable. Recommend
@@ -108,10 +120,18 @@ thumb from the user: if a cold build takes a few minutes, 5-10 GB is reasonable.
 `cargo install cargo-sweep`: it is a user-wide tool, not a repo change. Without it the hook
 falls back to `cargo clean`, which throws away the warm build.
 
-**C4. Shared `target-dir`.** Several projects sharing one `target-dir` in
-`~/.cargo/config.toml` share compiled dependencies. It is a user-wide change; this skill
-sets up one repo, so recommend no and mention it only if the user asked about disk use
-across projects.
+**C4. Shared `target-dir`.** One `target-dir` in `~/.cargo/config.toml` lets projects and
+worktrees share compiled dependencies. Ask only when the survey found several worktrees or
+the user raised disk use across projects; otherwise skip it. The trade-off: builds wait for
+each other's lock, which slows parallel agents but also stops them from piling up on the CPU.
+It is a user-wide change that affects every Rust project, so it needs its own yes. The trim
+hook follows the shared folder and never runs `cargo clean` on it; its budget then covers all
+projects together, so raise C2 to match.
+
+**C5. Other projects' `target/`.** The trim hook only covers repos opened in Claude Code. If
+the user raised disk use across projects, give them `cargo sweep -r --maxsize 10GB <dev
+root>` to run or schedule weekly (the limit is per project), and for a hard cap a shared
+`target-dir` on a fixed-size virtual disk or Dev Drive. Don't set these up from here.
 
 ## D. Local: hooks
 
@@ -136,11 +156,48 @@ already runs it. Stored in `.githooks/pre-commit`, enabled per clone with
 `lefthook.yml` or `.pre-commit-config.yaml` exist, add to that system instead of replacing
 it, and ask.
 
-## E. GitHub
+## E. Local: CPU
+
+**E1. Build jobs.** `[build] jobs` in the repo's `.cargo/config.toml`. Recommend a negative
+value, which scales with each machine: `-4` from 12 logical CPUs, `-2` from 6, `-1` below.
+Already set in the repo or user-wide: keep it and skip the question. The file is committed, so
+CI reads it too and a 4-core runner would drop to one job: every workflow that runs cargo
+(also a release one) needs `CARGO_BUILD_JOBS: default` in its `env`. The templates have it.
+
+**E2. Test threads.** `jobs` does not limit running tests. `RUST_TEST_THREADS` does, but
+takes a fixed number, so it fits one machine. Solo repo: recommend logical CPUs minus the
+same margin as E1, in `[env]` of the same file, with `RUST_TEST_THREADS: 4` in the workflows'
+`env`. Shared repo (several authors in `git shortlog -sn --all`, or the user or docs say so):
+recommend leaving it out of the repo (delete the `[env]` block) and offer
+the user's own `~/.cargo/config.toml`. With cargo-nextest, set `test-threads = -4` in
+`.config/nextest.toml` instead.
+
+**E3. Low priority.** Not asked, nothing to write: E1 counts per cargo process, so three
+agents building at once use three times the jobs. Put this in the final message: in the
+terminal, before starting the agent or cargo from it (child processes inherit the priority,
+an agent started from a desktop app does not):
+
+- PowerShell: `(Get-Process -Id $PID).PriorityClass = 'BelowNormal'`
+- Linux/macOS: `renice -n 10 $$`
+
+## F. GitHub
 
 The required check, merge and first nightly run follow the repo-level steps in
 [github.md](github.md). Rust specifics: the required context is the `fast` job's `name:`
 (`fast`), never a nightly job, and the first nightly run is `gh workflow run nightly.yml`.
+
+## Retune checks
+
+The Rust rows for the table in [retune.md](retune.md). A piece that is absent or out of date
+gets proposed, with its decision's recommendation.
+
+| Piece | Out of date when | Decision |
+|---|---|---|
+| Dev profile | no `[profile.dev] debug`, or no `[profile.dev.package."*"]` | C1 |
+| `trim-target` hook | looks at `target` only instead of asking `cargo metadata` | D2 |
+| Hook scripts (`.sh`, `pre-commit`) | `git ls-files -s` shows mode 100644 | D1, D4 |
+| `.cargo/config.toml` | no `jobs` here or user-wide; no `RUST_TEST_THREADS` in a solo repo | E1, E2 |
+| Workflows that run cargo | `.cargo/config.toml` sets `jobs` and the workflow has no `CARGO_BUILD_JOBS: default` | E1 |
 
 ## Checks (step 4)
 
@@ -152,4 +209,6 @@ On top of SKILL.md step 4:
 - Feed the rustfmt hook a sample JSON on stdin (`{"tool_input":{"file_path":"<a .rs
   file>"}}`) and check it exits 0 and leaves a formatted file formatted.
 - Run the pre-commit hook once (`.githooks/pre-commit`).
+- If you set `jobs` or test threads: `cargo build` must accept the file, and
+  `CARGO_BUILD_JOBS=default cargo build` (what CI does) must too.
 - If you changed the dev profile, rebuild and run the tests: they must still pass.

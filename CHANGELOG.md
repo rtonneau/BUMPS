@@ -2,6 +2,13 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- Added: `repo-bootstrap` Rust profile limits CPU use: `[build] jobs` and `RUST_TEST_THREADS` in `.cargo/config.toml`, with CI workflows set to keep using every core, and a low-priority tip for running several agents.
+- Added: `repo-bootstrap` can be re-run on a repo it already set up (`/repo-bootstrap update`): it adds what is new in the skill and keeps the repo's own values and edits. New eval case `rust-bootstrapped-update`.
+- Changed: the Rust dev profile also drops debug info for dependencies, for a smaller `target/`.
+- Changed: the `trim-target` hook follows a custom or shared `target-dir`, and never runs `cargo clean` on a shared one.
+
 ## 0.8.0 (2026-12-14)
 
 - Changed: `git-tidy` now asks what to do with uncommitted work (tracked edits and untracked files): it proposes logical commits, leaves risky files out by default, and offers commit + PR, commit + push, commit locally or leave untouched.

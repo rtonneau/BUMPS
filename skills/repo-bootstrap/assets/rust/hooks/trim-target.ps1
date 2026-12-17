@@ -5,15 +5,21 @@
 #   1. cargo sweep --installed   artifacts of toolchains no longer installed
 #   2. cargo sweep --time 14     artifacts unused for 14 days
 #   3. cargo sweep --maxsize     oldest artifacts, down to 80% of the budget
-#   4. cargo clean               last resort
+#   4. cargo clean               last resort, only when target/ is inside this repo: a shared
+#                                target-dir also holds other projects' builds
 # Steps 1-3 need cargo-sweep (`cargo install cargo-sweep`). Always exits 0: a failed trim
 # must not block the session. What it prints is shown to Claude.
 
 $ErrorActionPreference = 'SilentlyContinue'
 $root = if ($env:CLAUDE_PROJECT_DIR) { $env:CLAUDE_PROJECT_DIR } else { Split-Path (Split-Path $PSScriptRoot) }
 Set-Location $root
-$target = Join-Path $root 'target'
+# Ask cargo: CARGO_TARGET_DIR or `build.target-dir` can put target/ somewhere else.
+$target = (cargo metadata --no-deps --offline --format-version 1 2>$null | ConvertFrom-Json).target_directory
+if (-not $target) { $target = Join-Path $root 'target' }
 if (-not (Test-Path $target)) { exit 0 }
+$target = [IO.Path]::GetFullPath($target)
+$repo = [IO.Path]::GetFullPath($root).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+$shared = -not $target.StartsWith($repo, [StringComparison]::OrdinalIgnoreCase)
 
 $limitMb = __LIMIT_MB__
 if ($env:TARGET_LIMIT_MB -match '^\d+$') { $limitMb = [int]$env:TARGET_LIMIT_MB }
@@ -38,11 +44,15 @@ if (Get-Command cargo-sweep -ErrorAction SilentlyContinue) {
         $steps += "cargo sweep $($a -join ' ')"
     }
 }
-if ($size -gt $limitMb) {
+if ($size -gt $limitMb -and -not $shared) {
     & cargo clean *> $null
     $size = if (Test-Path $target) { Get-TargetMb } else { 0 }
     $steps += 'cargo clean'
 }
 
-"target/ was $before MB, over the $limitMb MB budget: ran $($steps -join ', then '); now $size MB. The next build may take longer."
+if (-not $steps) {
+    "$target is shared and holds $before MB, over the $limitMb MB budget, but cargo-sweep is not installed: nothing trimmed. Run: cargo install cargo-sweep"
+    exit 0
+}
+"$target was $before MB, over the $limitMb MB budget: ran $($steps -join ', then '); now $size MB. The next build may take longer."
 exit 0
