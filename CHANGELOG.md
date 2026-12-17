@@ -2,7 +2,7 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.9.0 (2026-12-17)
 
 - Added: `repo-bootstrap` Rust profile limits CPU use: `[build] jobs` and `RUST_TEST_THREADS` in `.cargo/config.toml`, with CI workflows set to keep using every core, and a low-priority tip for running several agents.
 - Added: `repo-bootstrap` can be re-run on a repo it already set up (`/repo-bootstrap update`): it adds what is new in the skill and keeps the repo's own values and edits. New eval case `rust-bootstrapped-update`.
