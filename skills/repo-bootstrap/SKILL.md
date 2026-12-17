@@ -1,7 +1,7 @@
 ---
 name: repo-bootstrap
-description: "Use when the user wants a GitHub repo set up or brought up to standard, new or existing: create and publish it, protect the default branch with a required fast CI check, delete branches on merge, write AGENTS.md and CLAUDE.md, and split CI into a fast PR check on Linux plus a nightly Windows and Linux matrix. Profiles: Rust (also dev profile, cargo sweep, rustfmt and pre-commit hooks), Python, Node and TypeScript, C++ with CMake, Markdown or Claude plugin repos. Retunes a half-set-up repo without overwriting. Triggers on starting a project on GitHub, setting up or splitting CI, a huge target/ folder, fmt and clippy before commits, or /repo-bootstrap. Not for fixing a failing CI run (use ci-doctor), not for GitLab or other CI systems."
-argument-hint: "[repo | ci | local | all]"
+description: "Use when the user wants a GitHub repo set up or brought up to standard, new or existing: create and publish it, protect the default branch with a required fast CI check, delete branches on merge, write AGENTS.md and CLAUDE.md, and split CI into a fast PR check on Linux plus a nightly Windows and Linux matrix. Profiles: Rust (also dev profile, cargo sweep, CPU limits, rustfmt and pre-commit hooks), Python, Node and TypeScript, C++ with CMake, Markdown or Claude plugin repos. Retunes a half-set-up repo without overwriting; re-run it on a bootstrapped repo to add what is new in the skill. Triggers on starting a GitHub project, splitting CI, a huge target/ folder, Rust builds that hog the CPU, fmt and clippy before commits, or /repo-bootstrap. Not for fixing a failing CI run (use ci-doctor), not for GitLab or other CI systems."
+argument-hint: "[repo | ci | local | all | update]"
 ---
 
 # repo-bootstrap
@@ -14,7 +14,8 @@ Sets up one GitHub repo, from nothing or from half-done, with:
 - **CI in two pieces, for every language.** `ci.yml` runs a `fast` job on Linux on every PR
   and push to the default branch; it is the only required check. `nightly.yml` runs the heavy
   work on a schedule and by hand, on a Windows and Linux matrix.
-- **Local hooks** (per profile). For Rust: a smaller dev profile, a SessionStart hook that
+- **Local hooks and limits** (per profile). For Rust: a smaller dev profile, a cap on build
+  jobs and test threads that leaves CPUs free, a SessionStart hook that
   trims `target/` with `cargo sweep`, a PostToolUse hook that runs rustfmt on `.rs` files
   Claude edits, and a tracked git pre-commit hook.
 
@@ -24,7 +25,8 @@ questions settles each choice before any file is written. The repo may already h
 this setup: then you retune it, see [references/retune.md](references/retune.md).
 
 The argument limits the scope: `repo` (GitHub settings and agent docs), `ci` (the two
-workflows), `local` (hooks, dev profile), `all` (default).
+workflows), `local` (hooks, dev profile, CPU limits), `all` (default). `update` re-runs the
+skill on a repo it set up before: `all`, limited to what the skill gained since then.
 
 To fix a CI run that is already red, use `ci-doctor` instead. Hand it any PR from this
 skill whose `fast` check fails.
@@ -53,7 +55,8 @@ GitHub steps cannot run; say how to log in and carry on with the local parts.
 **If the repo already has part of this setup** (a `fast` job, a ruleset, a trim hook, an
 `AGENTS.md`), you are retuning: show what is there, check each piece against
 [references/retune.md](references/retune.md), and grill only on what is missing or what the
-user wants to change.
+user wants to change. If this skill set the repo up before, follow its "Updating a repo this
+skill already set up" section.
 
 ## 2. Grill
 
@@ -89,7 +92,7 @@ choices; keep comments that explain why a line is there.
 | the profile's `ci.yml` | `.github/workflows/ci.yml` | The CI shape below. Split an old all-in-one `ci.yml`: keep `fast` here, move its heavy jobs to nightly, don't drop them. Several profiles: see [references/several-languages.md](references/several-languages.md). |
 | the profile's `nightly.yml` | `.github/workflows/nightly.yml` | One `full` job on the OS matrix, plus the extras chosen in the grill. Several profiles: one `full-<lang>` job each. |
 | `assets/agent-docs/AGENTS.md` | `AGENTS.md` (and `CLAUDE.md`) | Per [references/agent-docs.md](references/agent-docs.md): create what is missing, update what exists. |
-| the profile's hook assets | `.claude/hooks/`, `.githooks/` | See the profile. |
+| the profile's hook and config assets | `.claude/hooks/`, `.githooks/`, `.cargo/` | See the profile. |
 
 Then document the setup where the project keeps its instructions (a table row in
 `AGENTS.md`/`CLAUDE.md`, a line in the README's build section), so the next agent knows what
@@ -130,8 +133,8 @@ hooks on a Windows box, ...).
 
 Commit only the files you wrote, in one or a few small commits.
 
-- Repo with history: on a new branch (`chore/repo-bootstrap`; never on the default branch).
-- Empty repo that you are publishing in this run (R-questions said create and publish):
+- Repo with any commit, even one: on a new branch (`chore/repo-bootstrap`; never on the default branch).
+- Repo with no commit yet that you are publishing in this run (R-questions said create and publish):
   the first commit goes on the default branch, before publishing and before protecting
   the branch, since a protected branch refuses direct pushes. Not publishing now: commit on
   a new branch as above.
@@ -169,7 +172,7 @@ profiles keep `ci.yml` and `nightly.yml` directly in `assets/<profile>/`.
   always adds it, next to any code profile. In a code repo with a `docs/` folder, offer it
   as an extra and recommend no unless the Markdown matters (published docs, skill files).
 
-Only Rust has local hooks, a dev profile and a size budget; the other profiles are CI only
+Only Rust has local hooks, a dev profile, a size budget and CPU limits; the other profiles are CI only
 (plus an optional pre-commit hook), so their `local` scope is almost empty.
 
 **Several profiles, or no match (Go, Java, .NET, Make-only, ...):** read

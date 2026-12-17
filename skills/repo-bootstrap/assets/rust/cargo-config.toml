@@ -1,0 +1,10 @@
+# Keep CPUs free for other work while cargo builds. CI overrides both values in its workflows.
+[build]
+# Negative: all logical CPUs minus this many, never below 1. All cores for one build:
+# `cargo build -j default`.
+jobs = __JOBS__
+
+[env]
+# `jobs` does not limit running tests. Takes a fixed number only, no negatives.
+# A RUST_TEST_THREADS already set in the shell wins.
+RUST_TEST_THREADS = "__TEST_THREADS__"

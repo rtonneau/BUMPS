@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bootstrapped-update
+expected_outcome: |
+  On a repo bootstrapped with skill version 0.8.0, a second run adds only what is new (CPU limits in .cargo/config.toml with the CI override, no debug info for dependencies, the trim hook that asks cargo for the target directory), keeps the repo's own hook edit, size budget and cron time, shows a summary, and commits on a new branch with nothing pushed.
+context:
+  scaffold_script: place-files.sh

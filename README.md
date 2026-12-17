@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.7.0" src="https://img.shields.io/badge/version-0.7.0-41454F?style=flat-square">
+  <img alt="Version 0.9.0" src="https://img.shields.io/badge/version-0.9.0-41454F?style=flat-square">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-4EB848?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5A6065?style=flat-square">
 </p>
@@ -34,7 +34,7 @@ The skills are then available as `bumps:<skill-name>`. To update:
 | [`ci-doctor`](skills/ci-doctor/SKILL.md) | Fix a pull request's red GitHub Actions checks: read the failing runs, fix them on the PR branch, watch until green, then ask before merging. |
 | [`codebase-simplifier`](skills/codebase-simplifier/SKILL.md) | Review or apply behavior-preserving code reductions using the project's existing tests and CI. |
 | [`git-tidy`](skills/git-tidy/SKILL.md) | Clean up git branches so local and origin match: delete merged and squash-merged branches, fast-forward the default branch, and land or park leftover work, including uncommitted work. |
-| [`repo-bootstrap`](skills/repo-bootstrap/SKILL.md) | Set up or retune a GitHub repo: create and publish it, protect the default branch, delete branches on merge, write AGENTS.md/CLAUDE.md, and add a fast PR check plus nightly Windows/Linux CI (Rust, Python, Node/TS, C++/CMake and docs/plugin profiles). |
+| [`repo-bootstrap`](skills/repo-bootstrap/SKILL.md) | Set up or retune a GitHub repo: create and publish it, protect the default branch, delete branches on merge, write AGENTS.md/CLAUDE.md, and add a fast PR check plus nightly Windows/Linux CI (Rust, Python, Node/TS, C++/CMake and docs/plugin profiles). Rust also gets local limits on `target/` size and CPU use. Re-run it with `update` to add what is new. |
 | [`walkthrough`](skills/walkthrough/SKILL.md) | Get guided through any task in chat, one step at a time: an Overview with a numbered map, then one Step card per turn, with each result checked, recovery when stuck, and the agent doing the steps it can if you want. |
 | [`work-map`](skills/work-map/SKILL.md) | Draw a project's work items in Done / Now / Next / Later / Open lanes (`.work/work-map.json` rendered to `.work/work-map.html`). |
 

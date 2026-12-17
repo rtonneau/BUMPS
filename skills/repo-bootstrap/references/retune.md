@@ -16,7 +16,25 @@ change, and leave anything that already does its job alone.
 | `AGENTS.md` / `CLAUDE.md` | the file exists | no build/test commands, no CI table, still describes the old CI | Add or fix those sections only, in the file's own style. |
 | `.claude/settings.json` | the file exists | missing a hook the profile wants | **Merge**: keep every other key, permission and hook. |
 | Hooks and git hooks | `.claude/hooks/*`, `.githooks/`, `core.hooksPath`, `.husky/`, `lefthook.yml`, `.pre-commit-config.yaml` | a hook the profile wants is absent | Add to the system already in use instead of installing a second one; ask first. |
-| Profile pieces | see the profile (Rust: `[profile.dev]`, `rust-toolchain.toml`) | see the profile | See the profile. |
+| Profile pieces | see the profile | see its "Retune checks", if it has them (Rust does) | See the profile. |
+
+## Updating a repo this skill already set up
+
+For a repo bootstrapped with an earlier version (the `update` argument, or the survey finds
+this skill's files). Nothing in the repo records the version, so compare content:
+
+1. For each template the repo uses, fill the placeholders with the values **the repo has now**
+   (its size budget, cron line, runners) and diff the result against the repo's file.
+2. Sort every difference:
+   - **The template moved on** (a step, setting or fix the repo's file lacks): propose it.
+   - **The repo's own** (a line the template never had, a value that differs): keep it, and
+     apply the template's change around it. Unsure which: show it and ask.
+3. Go through the rows above and each profile's "Retune checks" for pieces that did not exist
+   back then.
+4. Grill only on decisions that have no answer in the repo. A value already there is an
+   answer, also when the recommendation has changed since: list it as *(from the repo)*.
+5. After writing, repeat 1 to 3. Done when only the repo's own differences are left, so a
+   second update ends with "nothing to change".
 
 ## How to present it
 
